@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fresh grad · data portfolio</title>
+  <!-- Google fonts for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font awesome for clean icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafc;
+      color: #1e1e2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* subtle grain / clean gradient */
+    .page-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+    }
+
+    /* navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo a {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.03em;
+      color: #1e1e2f;
+      text-decoration: none;
+      background: linear-gradient(135deg, #1e1e2f 0%, #3a3a5a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #3d3d5c;
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #0f0f1f;
+    }
+
+    /* hero section – fresh grad + data storytelling */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 3rem;
+      gap: 3rem;
+    }
+
+    .hero-content {
+      flex: 1 1 300px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(79, 70, 229, 0.1);
+      color: #4f46e5;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+      padding: 0.35rem 1rem;
+      border-radius: 30px;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(79, 70, 229, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+      color: #151522;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(145deg, #4f46e5, #0ea5e9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #3d3d5c;
+      max-width: 550px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #1e1e2f;
+      color: white;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary i {
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      background-color: #0b0b14;
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #cbd5e1;
+      color: #1e1e2f;
+      padding: 0.85rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-outline:hover {
+      border-color: #1e1e2f;
+      background: rgba(0,0,0,0.02);
+    }
+
+    /* hero visual – data card */
+    .hero-visual {
+      flex: 1 1 300px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .data-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 380px;
+      border: 1px solid rgba(255,255,255,0.5);
+      backdrop-filter: blur(2px);
+      transition: transform 0.25s;
+    }
+
+    .data-card:hover {
+      transform: scale(1.02);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .card-header i {
+      font-size: 2.2rem;
+      color: #4f46e5;
+      background: #eef2ff;
+      padding: 0.6rem;
+      border-radius: 18px;
+    }
+
+    .card-header h3 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #1e1e2f;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+
+    .metric-label {
+      font-weight: 500;
+      color: #5b5b7a;
+    }
+
+    .metric-value {
+      font-weight: 700;
+      color: #0f0f1f;
+      font-size: 1.2rem;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.6rem;
+      height: 70px;
+      margin-top: 1.5rem;
+    }
+
+    .bar {
+      flex: 1;
+      background: linear-gradient(to top, #4f46e5, #818cf8);
+      border-radius: 8px 8px 4px 4px;
+      transition: height 0.3s;
+      min-height: 8px;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      color: #1a1a2c;
+    }
+
+    .section-title span {
+      color: #4f46e5;
+    }
+
+    /* work / projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0 2rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem;
+      box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.08);
+      border: 1px solid #edf2f7;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
+      border-color: #cbd5e1;
+    }
+
+    .project-icon {
+      font-size: 2rem;
+      margin-bottom: 1.3rem;
+      color: #4f46e5;
+      background: #f0f3ff;
+      width: fit-content;
+      padding: 0.7rem;
+      border-radius: 18px;
+    }
+
+    .project-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: #151522;
+    }
+
+    .project-card p {
+      color: #4a4a6a;
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .project-stats {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+      color: #3d3d5c;
+      border-top: 1px solid #edf2f7;
+      padding-top: 1rem;
+      margin-top: auto;
+    }
+
+    .project-stats i {
+      margin-right: 0.3rem;
+      color: #4f46e5;
+      width: 1.1rem;
+    }
+
+    /* experience & data story strip */
+    .experience-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .exp-item {
+      flex: 1 1 220px;
+      background: white;
+      padding: 1.8rem 1.5rem;
+      border-radius: 24px;
+      border: 1px solid #edf2f7;
+      transition: background 0.2s;
+    }
+
+    .exp-item:hover {
+      background: #ffffff;
+      border-color: #d9e2ef;
+    }
+
+    .exp-year {
+      font-weight: 700;
+      color: #4f46e5;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-item h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .exp-item p {
+      color: #5a5a7a;
+      font-size: 0.95rem;
+    }
+
+    /* data visualization mini-dashboard / skill metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .metric-box {
+      background: white;
+      border-radius: 22px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 5px 15px -8px rgba(0,0,0,0.05);
+      border: 1px solid #eef2f8;
+    }
+
+    .metric-box i {
+      font-size: 1.8rem;
+      color: #4f46e5;
+      margin-bottom: 0.8rem;
+    }
+
+    .metric-box .big-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e1e2f;
+      line-height: 1.2;
+    }
+
+    .metric-box .metric-desc {
+      font-size: 0.9rem;
+      color: #5f5f7e;
+      margin-top: 0.3rem;
+      font-weight: 500;
+    }
+
+    /* footer / contact */
+    .footer {
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .footer p {
+      color: #5f5f7e;
+      font-size: 0.95rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .social-links a {
+      color: #4a4a6a;
+      font-size: 1.2rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .social-links a:hover {
+      color: #1e1e2f;
+      transform: translateY(-3px);
+    }
+
+    /* responsive adjustments */
+    @media (max-width: 640px) {
+      .page-wrapper {
+        padding: 1.5rem 1.2rem 3rem;
+      }
+
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 1.5rem;
+      }
+
+      .nav-links {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding-top: 0.5rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-primary, .btn-outline {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="logo"><a href="#">data·grad</a></div>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-content">
+        <div class="badge"><i class="fas fa-chart-line" style="margin-right: 6px;"></i> data storyteller · fresh grad</div>
+        <h1>Turning raw data into <span>meaningful stories</span> & decisions.</h1>
+        <p>Recent graduate with hands-on experience in analytics, dashboarding, and statistical modeling. I bridge the gap between data and strategy — with a keen eye for detail and a passion for clarity.</p>
+        <div class="cta-buttons">
+          <a href="#work" class="btn-primary"><i class="fas fa-arrow-down"></i> View my work</a>
+          <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Let's talk</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="data-card">
+          <div class="card-header">
+            <i class="fas fa-database"></i>
+            <h3>snapshot · impact</h3>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Projects delivered</span>
+            <span class="metric-value">12+</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Dashboard views</span>
+            <span class="metric-value">5.2k</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Data accuracy</span>
+            <span class="metric-value">99.4%</span>
+          </div>
+          <div class="chart-bars">
+            <div class="bar" style="height: 32px;"></div>
+            <div class="bar" style="height: 48px;"></div>
+            <div class="bar" style="height: 26px;"></div>
+            <div class="bar" style="height: 58px;"></div>
+            <div class="bar" style="height: 42px;"></div>
+            <div class="bar" style="height: 70px;"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Work / Projects Section -->
+    <section id="work">
+      <h2 class="section-title">selected <span>work</span></h2>
+      <div class="projects-grid">
+        <!-- project 1 -->
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-chart-pie"></i></div>
+          <h3>E‑commerce sales dashboard</h3>
+          <p>Interactive Power BI dashboard for a mid-size retailer — identified $120k in upsell opportunities and streamlined weekly reporting.</p>
+          <div class="project-stats">
+            <span><i class="fas fa-eye"></i> 2.4k views</span>
+            <span><i class="fas fa-clock"></i> 3 mo</span>
+          </div>
+        </div>
+        <!-- project 2 -->
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-users"></i></div>
+          <h3>Customer churn prediction</h3>
+          <p>Built a logistic regression model (Python, scikit-learn) with 87% recall, helping retention teams target at‑risk segments more precisely.</p>
+          <div class="project-stats">
+            <span><i class="fas fa-check-circle"></i> 87% recall</span>
+            <span><i class="fas fa-database"></i> 50k records</span>
+          </div>
+        </div>
+        <!-- project 3 -->
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <h3>Geospatial market analysis</h3>
+          <p>Used Python (pandas, folium) to visualize regional demand for a logistics startup — pinpointed 3 high‑potential zones for expansion.</p>
+          <div class="project-stats">
+            <span><i class="fas fa-map-pin"></i> 3 zones</span>
+            <span><i class="fas fa-chart-bar"></i> +22% coverage</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & data story -->
+    <section id="experience">
+      <h2 class="section-title">experience <span>& data stories</span></h2>
+      <div class="experience-grid">
+        <div class="exp-item">
+          <div class="exp-year">2024 – present</div>
+          <h4>Data Analyst (Intern)</h4>
+          <p>Analytics Co. — automated reporting with SQL & Looker Studio, reduced manual prep by 15 hours/week.</p>
+        </div>
+        <div class="exp-item">
+          <div class="exp-year">2023 – 2024</div>
+          <h4>Research Assistant</h4>
+          <p>University Lab — cleaned & analyzed 10k+ survey responses; co-authored a paper on consumer trends.</p>
+        </div>
+        <div class="exp-item">
+          <div class="exp-year">2023</div>
+          <h4>Capstone: Retail insights</h4>
+          <p>Built a Tableau story for a local retailer, highlighting basket affinities and seasonal patterns.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills / data metrics (marketing style) -->
+    <section id="skills">
+      <h2 class="section-title">skills & <span>metrics</span></h2>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <i class="fab fa-python"></i>
+          <div class="big-number">Python</div>
+          <div class="metric-desc">pandas · numpy · sklearn</div>
+        </div>
+        <div class="metric-box">
+          <i class="fas fa-chart-simple"></i>
+          <div class="big-number">SQL</div>
+          <div class="metric-desc">joins · window · CTEs</div>
+        </div>
+        <div class="metric-box">
+          <i class="fas fa-table"></i>
+          <div class="big-number">Tableau</div>
+          <div class="metric-desc">dashboards · stories</div>
+        </div>
+        <div class="metric-box">
+          <i class="fas fa-chart-line"></i>
+          <div class="big-number">Power BI</div>
+          <div class="metric-desc">DAX · reports</div>
+        </div>
+        <div class="metric-box">
+          <i class="fas fa-brain"></i>
+          <div class="big-number">Statistics</div>
+          <div class="metric-desc">A/B testing · regression</div>
+        </div>
+        <div class="metric-box">
+          <i class="fas fa-cogs"></i>
+          <div class="big-number">Excel</div>
+          <div class="metric-desc">advanced · macros</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / footer -->
+    <footer id="contact" class="footer">
+      <p>© 2025 · fresh grad data portfolio — built with clarity & curiosity.</p>
+      <div class="social-links">
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="Kaggle"><i class="fab fa-kaggle"></i></a>
+        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
