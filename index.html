@@ -182,6 +182,49 @@
       50% { transform: rotate(5deg); }
     }
 
+    /* Christmas Tree & Gifts (Light Mode + Christmas) */
+    .xmas-tree-gifts {
+      position: fixed;
+      left: 20px;
+      bottom: 14px;
+      width: 168px;
+      height: 196px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    html[data-theme="light"][data-season="christmas"] .xmas-tree-gifts {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .xmas-tree-gifts svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 12px 20px rgba(18, 12, 14, 0.16));
+    }
+    .tree-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkle 2.4s ease-in-out infinite alternate;
+    }
+    .ornament-blink {
+      animation: bulbBlink 1.9s ease-in-out infinite alternate;
+    }
+    .ornament-blink.alt {
+      animation-delay: 0.95s;
+    }
+    @keyframes starTwinkle {
+      0% { transform: scale(0.94) rotate(-4deg); }
+      100% { transform: scale(1.08) rotate(4deg); }
+    }
+    @keyframes bulbBlink {
+      0% { opacity: 0.55; }
+      100% { opacity: 1; }
+    }
+
     /* Seasonal Particle Canvas */
     #seasonCanvas {
       position: fixed;
@@ -899,6 +942,7 @@
       .christmas-lights-bar { top: 62px; height: 48px; }
       .web-corner-left, .web-corner-right { top: 62px; width: 105px; height: 105px; }
       .spider-drop { top: 62px; height: 84px; }
+      .xmas-tree-gifts { left: 10px; bottom: 10px; width: 112px; height: 132px; }
 
       .hero { padding: 66px 0 48px; gap: 28px; }
       .hero h1 { font-size: clamp(2.85rem, 13vw, 4.3rem); margin: 16px 0; }
@@ -960,7 +1004,7 @@
   <!-- Summer Sun Glow -->
   <div class="summer-sun-glow" aria-hidden="true"></div>
 
-  <!-- Ghost Month / Horror Vignette & Spider Webs -->
+  <!-- Ghost Month / Horror Vignette & Webs -->
   <div class="horror-vignette" aria-hidden="true"></div>
   <div class="horror-webs-layer" aria-hidden="true">
     <svg class="web-corner-left" viewBox="0 0 170 170" fill="none">
@@ -976,6 +1020,46 @@
       <circle cx="17" cy="92" r="5.5" fill="#18161a" stroke="#ff3b49" stroke-width="1"/>
       <circle cx="17" cy="99" r="7.5" fill="#121014" stroke="#ff3b49" stroke-width="1"/>
       <path d="M12 91 L4 84 M11 95 L2 94 M12 99 L4 106 M14 103 L8 112 M22 91 L30 84 M23 95 L32 94 M22 99 L30 106 M20 103 L26 112" stroke="#e5dce0" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Christmas Tree & Wrapped Gifts (Light Mode + Christmas) -->
+  <div class="xmas-tree-gifts" aria-hidden="true">
+    <svg viewBox="0 0 168 196" fill="none">
+      <!-- Trunk -->
+      <rect x="64" y="138" width="18" height="22" rx="3" fill="#6b4226"/>
+      <!-- Tree tiers -->
+      <polygon points="73,20 36,74 110,74" fill="#1b6b3a"/>
+      <polygon points="73,46 28,108 118,108" fill="#155930"/>
+      <polygon points="73,74 20,144 126,144" fill="#104726"/>
+      <!-- Star -->
+      <polygon class="tree-star" points="73,6 76.5,14.5 85.5,15.2 78.7,21 80.8,29.8 73,25 65.2,29.8 67.3,21 60.5,15.2 69.5,14.5" fill="#ffd147" stroke="#d99b16" stroke-width="0.9"/>
+      <!-- Ornaments -->
+      <circle class="ornament-blink" cx="58" cy="64" r="4.2" fill="#e11d2a"/>
+      <circle class="ornament-blink alt" cx="87" cy="68" r="4.2" fill="#ffd147"/>
+      <circle class="ornament-blink" cx="48" cy="98" r="4.5" fill="#ffd147"/>
+      <circle class="ornament-blink alt" cx="76" cy="92" r="4.5" fill="#ff525e"/>
+      <circle class="ornament-blink" cx="98" cy="102" r="4.2" fill="#38bdf8"/>
+      <circle class="ornament-blink alt" cx="40" cy="132" r="4.8" fill="#ff525e"/>
+      <circle class="ornament-blink" cx="68" cy="126" r="4.8" fill="#ffd147"/>
+      <circle class="ornament-blink alt" cx="102" cy="130" r="4.5" fill="#e11d2a"/>
+
+      <!-- Gift 1 (Crimson + Gold Ribbon) -->
+      <rect x="24" y="156" width="38" height="32" rx="5" fill="#d91e2a"/>
+      <rect x="40.5" y="156" width="5" height="32" fill="#ffd147"/>
+      <rect x="24" y="169" width="38" height="4.5" fill="#ffd147"/>
+      <path d="M43 156 C38 149, 32 150, 35 156 M43 156 C48 149, 54 150, 51 156" stroke="#ffd147" stroke-width="2" fill="none"/>
+
+      <!-- Gift 2 (Gold + Crimson Ribbon) -->
+      <rect x="68" y="162" width="34" height="26" rx="5" fill="#f59e0b"/>
+      <rect x="83" y="162" width="4" height="26" fill="#d91e2a"/>
+      <rect x="68" y="173" width="34" height="4" fill="#d91e2a"/>
+      <path d="M85 162 C81 156, 76 157, 79 162 M85 162 C89 156, 94 157, 91 162" stroke="#d91e2a" stroke-width="1.8" fill="none"/>
+
+      <!-- Gift 3 (Emerald + White Ribbon) -->
+      <rect x="107" y="166" width="30" height="22" rx="4" fill="#15803d"/>
+      <rect x="120.5" y="166" width="3.5" height="22" fill="#ffffff"/>
+      <rect x="107" y="175" width="30" height="3.5" fill="#ffffff"/>
     </svg>
   </div>
 
@@ -1409,7 +1493,6 @@
           });
         }
       } else if (seasonId === 'horror') {
-        // Floating ghosts, pumpkins, bats & rising crimson embers
         const kinds = ['ghost', 'pumpkin', 'bat', 'ember'];
         const total = Math.floor(28 * countScale);
         for (let i = 0; i < total; i++) {
