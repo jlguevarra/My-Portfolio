@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0d0e10">
+  <meta name="theme-color" content="#0b0b0d">
   <meta name="description" content="Personal portfolio showcasing web and software development projects, skills, background, and contact details.">
   <title>John Lloyd — Developer Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,23 +47,11 @@
       --shadow: 0 28px 75px rgba(0, 0, 0, 0.55);
     }
 
-    /* Subtle seasonal accent tuning */
-    html[data-season="christmas"] {
-      --accent: #e11d2a;
-      --accent-soft: #ff4d59;
-    }
-    html[data-season="summer"] {
-      --accent: #d91e2a;
-      --accent-soft: #ff6347;
-    }
-    html[data-season="spring"] {
-      --accent: #c81d32;
-      --accent-soft: #f43f5e;
-    }
-    html[data-season="monsoon"] {
-      --accent: #be1828;
-      --accent-soft: #ef4444;
-    }
+    /* Seasonal accent tuning */
+    html[data-season="christmas"] { --accent: #e11d2a; --accent-soft: #ff4d59; }
+    html[data-season="spring"]    { --accent: #d91e4a; --accent-soft: #ff6b8b; }
+    html[data-season="summer"]    { --accent: #e02424; --accent-soft: #ff6b3d; }
+    html[data-season="monsoon"]   { --accent: #c81e2b; --accent-soft: #f43f5e; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 90px; }
@@ -101,30 +89,46 @@
       box-shadow: 0 0 10px var(--accent);
     }
 
-    /* Festive Overlay (Christmas + Dark Mode) */
-    .festive-layer {
+    /* Summer Warm Sun Glow Overlay */
+    .summer-sun-glow {
       position: fixed;
-      inset: 0;
+      top: -120px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 166, 43, 0.24) 0%, rgba(230, 34, 47, 0.08) 45%, transparent 72%);
       pointer-events: none;
-      z-index: 25;
+      z-index: 23;
       opacity: 0;
-      transition: opacity 0.55s ease;
+      transition: opacity 0.6s ease;
     }
-    html[data-theme="dark"][data-season="christmas"] .festive-layer {
+    html[data-season="summer"] .summer-sun-glow {
       opacity: 1;
     }
 
+    /* Seasonal Particle Canvas (Snow, Blossoms, Sun Motes, Rain) */
+    #seasonCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 24;
+    }
+
+    /* Realistic Christmas Lights Bar (Active in Dark Mode + Christmas) */
     .christmas-lights-bar {
       position: fixed;
       top: 74px;
       left: 0;
       right: 0;
-      height: 52px;
+      height: 68px;
       z-index: 26;
       pointer-events: none;
       opacity: 0;
-      transform: translateY(-8px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transform: translateY(-10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
     html[data-theme="dark"][data-season="christmas"] .christmas-lights-bar {
       opacity: 1;
@@ -136,32 +140,35 @@
       overflow: visible;
     }
 
-    .bulb-glow {
-      animation: bulbPulse 2.4s ease-in-out infinite alternate;
-      transform-box: fill-box;
-      transform-origin: center top;
-    }
-    .bulb-glow.alt-1 { animation-delay: 0.4s; animation-duration: 2.1s; }
-    .bulb-glow.alt-2 { animation-delay: 0.9s; animation-duration: 2.7s; }
-    .bulb-glow.alt-3 { animation-delay: 1.3s; animation-duration: 2.3s; }
-
-    @keyframes bulbPulse {
-      0% { opacity: 0.55; filter: brightness(0.85); }
-      50% { opacity: 1; filter: brightness(1.35); }
-      100% { opacity: 0.75; filter: brightness(1.05); }
-    }
-
-    #snowCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 24;
+    /* Individual Bulb States: Off (dark glass) vs On (bright glowing halo) */
+    .xmas-bulb .bulb-halo {
       opacity: 0;
-      transition: opacity 0.6s ease;
+      transform: scale(0.6);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.14s ease, transform 0.14s ease;
     }
-    html[data-theme="dark"][data-season="christmas"] #snowCanvas {
+    .xmas-bulb .bulb-glass {
+      fill: #232227;
+      stroke: #38363e;
+      stroke-width: 0.8;
+      transition: fill 0.14s ease, stroke 0.14s ease;
+    }
+    .xmas-bulb .bulb-filament {
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .xmas-bulb.is-on .bulb-halo {
+      opacity: 0.92;
+      transform: scale(1.15);
+    }
+    .xmas-bulb.is-on .bulb-glass {
+      fill: var(--bulb-color);
+      stroke: #ffffff;
+      stroke-width: 0.6;
+    }
+    .xmas-bulb.is-on .bulb-filament {
       opacity: 1;
     }
 
@@ -175,8 +182,8 @@
       border-bottom: 1px solid var(--line);
       transition: background-color 0.35s ease, border-color 0.35s ease;
     }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.07em; display: inline-flex; align-items: center; }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.07em; display: inline-flex; align-items: center; flex-shrink: 0; }
     .brand b {
       display: inline-grid;
       place-items: center;
@@ -190,35 +197,45 @@
       letter-spacing: 0;
       border: 1px solid rgba(230, 34, 47, 0.35);
     }
-    .links { display: flex; gap: 28px; color: var(--muted); font-size: 0.85rem; }
+    .links { display: flex; gap: 24px; color: var(--muted); font-size: 0.85rem; }
     .links a:hover { color: var(--accent-soft); }
 
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
-    .theme-toggle {
+    .control-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--paper);
       color: var(--ink);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
-    .theme-toggle:hover {
+    .control-pill:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
     }
     .theme-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Sequence selector only visible when Christmas + Dark mode is active */
+    #seqToggle {
+      display: none;
+      border-color: rgba(230, 34, 47, 0.45);
+    }
+    html[data-theme="dark"][data-season="christmas"] #seqToggle {
+      display: inline-flex;
     }
 
     .pill-button, .button {
@@ -228,12 +245,13 @@
       gap: 9px;
       border: 1px solid var(--accent);
       border-radius: 999px;
-      padding: 12px 19px;
+      padding: 11px 18px;
       background: var(--accent);
       color: #ffffff;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
     .pill-button:hover, .button:hover {
@@ -261,8 +279,8 @@
 
     .menu {
       display: none;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border: 1px solid var(--line);
       border-radius: 50%;
       background: var(--paper);
@@ -277,7 +295,7 @@
       grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
       gap: 25px;
-      padding: 64px 0 90px;
+      padding: 68px 0 90px;
     }
     h1 {
       font-size: clamp(3.4rem, 7.5vw, 6.3rem);
@@ -745,8 +763,8 @@
     }
     .top.show { opacity: 1; pointer-events: auto; }
 
-    @media (max-width: 920px) {
-      .links { gap: 18px; }
+    @media (max-width: 980px) {
+      .links { gap: 16px; }
     }
     @media (max-width: 850px) {
       .hero { grid-template-columns: 1fr; padding-top: 55px; }
@@ -801,53 +819,39 @@
       .id-stage { min-height: 515px; }
       .contact-panel h2 { font-size: 2.35rem; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *:before, *:after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
   </style>
 </head>
 <body>
-  <!-- Snow Canvas (Active during Christmas Season in Dark Mode) -->
-  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <!-- Summer Sun Glow -->
+  <div class="summer-sun-glow" aria-hidden="true"></div>
 
-  <!-- Realistic Hanging Christmas Lights String (Active during Christmas Season in Dark Mode) -->
+  <!-- Seasonal Particle Canvas (Snow, Blossoms, Sun Motes, Rain) -->
+  <canvas id="seasonCanvas" aria-hidden="true"></canvas>
+
+  <!-- Realistic Multi-Sequence Hanging Christmas Lights (Active in Dark Mode + Christmas) -->
   <div class="christmas-lights-bar" id="christmasLightsBar" aria-hidden="true">
-    <svg id="lightsSvg" viewBox="0 0 1440 56" preserveAspectRatio="none">
+    <svg id="lightsSvg" viewBox="0 0 1440 68" preserveAspectRatio="none">
       <defs>
-        <filter id="glowRed" x="-120%" y="-120%" width="340%" height="340%">
-          <feGaussianBlur stdDeviation="5" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-        <filter id="glowGold" x="-120%" y="-120%" width="340%" height="340%">
-          <feGaussianBlur stdDeviation="5.5" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-        <filter id="glowGreen" x="-120%" y="-120%" width="340%" height="340%">
-          <feGaussianBlur stdDeviation="5" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-        <filter id="glowIce" x="-120%" y="-120%" width="340%" height="340%">
-          <feGaussianBlur stdDeviation="5" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
+        <radialGradient id="haloRed" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff2a3c" stop-opacity="0.95"/>
+          <stop offset="45%" stop-color="#ff2a3c" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#ff2a3c" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="haloGold" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd147" stop-opacity="0.95"/>
+          <stop offset="45%" stop-color="#ffae19" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#ffae19" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="haloGreen" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#22e07c" stop-opacity="0.9"/>
+          <stop offset="45%" stop-color="#10b981" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="haloIce" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+          <stop offset="45%" stop-color="#93c5fd" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#93c5fd" stop-opacity="0"/>
+        </radialGradient>
       </defs>
       <g id="lightsContainer"></g>
     </svg>
@@ -863,9 +867,15 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+        <button class="control-pill" id="seqToggle" type="button" title="Change Christmas light sequence">
+          <span>Lights: <b id="seqLabel">Auto</b></span>
+        </button>
+        <button class="control-pill" id="seasonToggle" type="button" title="Switch season to preview effects">
+          <span id="seasonLabel">Season: Auto</span>
+        </button>
+        <button class="control-pill" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
           <span class="theme-dot"></span>
-          <span id="themeLabel">Dark Mode</span>
+          <span id="themeLabel">Light Mode</span>
         </button>
         <a class="pill-button" href="#contact">Let's talk ↗</a>
         <button class="menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -893,7 +903,6 @@
       <div class="id-stage" id="idStage">
         <div class="orbit"></div>
 
-        <!-- Dynamic SVG Woven Lanyard Lace -->
         <svg class="lanyard-canvas" id="lanyardSvg" aria-hidden="true">
           <defs>
             <pattern id="weaveObsidian" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -916,7 +925,6 @@
           <path id="strapRightTrim" fill="none" stroke="#ffd1d5" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="6 4"/>
         </svg>
 
-        <!-- Physics Rig (Pullable & Swingable) -->
         <div class="badge-rig" id="badgeRig">
           <div class="lanyard-clasp" aria-hidden="true">
             <div class="clasp-swivel"></div>
@@ -925,12 +933,10 @@
           </div>
 
           <div class="id-card" id="idCard" role="button" tabindex="0" aria-label="Pull or click digital identity badge to interact and flip" aria-pressed="false">
-            <!-- FRONT FACE -->
             <section class="id-face id-front">
               <div class="id-glare" id="glareFront"></div>
               <div class="id-top"><span>Digital identity / 0405</span><span class="id-stamp">JL</span></div>
 
-              <!-- YOUR PHOTO GOES HERE: Replace src="assets/id-photo.jpg" with your image path -->
               <div class="photo-frame">
                 <img src="assets/id-photo.jpg" alt="John Lloyd Guevarra" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div class="photo-placeholder" style="display:none;">
@@ -952,7 +958,6 @@
               </div>
             </section>
 
-            <!-- BACK FACE -->
             <section class="id-face id-back">
               <div class="id-glare" id="glareBack"></div>
               <div class="back-heading">Profile / 0405</div>
@@ -1013,25 +1018,50 @@
   <a class="top" id="backTop" href="#home" aria-label="Back to top">↑</a>
 
   <script>
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     // =========================================================================
     // 0. SEASONAL SYSTEM & LIGHT/DARK THEME TOGGLE
     // =========================================================================
     function detectSeason(date = new Date()) {
-      const m = date.getMonth() + 1; // 1..12
+      const m = date.getMonth() + 1;
       if (m === 12) return { id: 'christmas', label: 'Christmas edition' };
-      if (m >= 1 && m <= 2) return { id: 'spring', label: 'New year & bloom' };
+      if (m >= 1 && m <= 2) return { id: 'spring', label: 'Spring & bloom edition' };
       if (m >= 3 && m <= 5) return { id: 'summer', label: 'Summer edition' };
-      return { id: 'monsoon', label: 'Autumn & rain edition' };
+      return { id: 'monsoon', label: 'Rainy & autumn edition' };
     }
 
-    const currentSeason = detectSeason();
-    document.documentElement.setAttribute('data-season', currentSeason.id);
+    const seasonOptions = [
+      null, // Auto (calendar month)
+      { id: 'christmas', name: 'Christmas', label: 'Christmas edition' },
+      { id: 'spring', name: 'Spring', label: 'Spring & bloom edition' },
+      { id: 'summer', name: 'Summer', label: 'Summer edition' },
+      { id: 'monsoon', name: 'Rainy', label: 'Rainy & autumn edition' }
+    ];
+    let seasonOptionIdx = 0;
+
     const seasonEyebrow = document.getElementById('seasonEyebrow');
-    if (seasonEyebrow) {
-      seasonEyebrow.textContent = `Developer portfolio · ${currentSeason.label}`;
+    const seasonToggle = document.getElementById('seasonToggle');
+    const seasonLabel = document.getElementById('seasonLabel');
+
+    function getActiveSeasonId() {
+      return document.documentElement.getAttribute('data-season') || 'christmas';
     }
+
+    function applySeason(option) {
+      const active = option || detectSeason();
+      document.documentElement.setAttribute('data-season', active.id);
+      if (seasonEyebrow) {
+        seasonEyebrow.textContent = `Developer portfolio · ${active.label}`;
+      }
+      if (seasonLabel) {
+        seasonLabel.textContent = option ? `Season: ${option.name}` : 'Season: Auto';
+      }
+      resetSeasonParticles(active.id);
+    }
+
+    seasonToggle.addEventListener('click', () => {
+      seasonOptionIdx = (seasonOptionIdx + 1) % seasonOptions.length;
+      applySeason(seasonOptions[seasonOptionIdx]);
+    });
 
     const themeToggle = document.getElementById('themeToggle');
     const themeLabel = document.getElementById('themeLabel');
@@ -1049,25 +1079,27 @@
       }
     }
 
-    // Default to Dark Mode during Christmas so lights & snow shine immediately, or honor saved preference
     const savedTheme = localStorage.getItem('portfolio-theme');
-    applyTheme(savedTheme || (currentSeason.id === 'christmas' ? 'dark' : 'dark'));
+    applyTheme(savedTheme || 'dark');
 
     themeToggle.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme');
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    // Build Realistic Draping Christmas Bulb String
+    // =========================================================================
+    // 1. REALISTIC MULTI-SEQUENCE CHRISTMAS LIGHTS CONTROLLER
+    // =========================================================================
+    const bulbElements = [];
     (function buildChristmasLights() {
       const container = document.getElementById('lightsContainer');
       if (!container) return;
 
       const palette = [
-        { fill: '#ff2a3c', core: '#ffd4d8', filter: 'url(#glowRed)', cls: '' },
-        { fill: '#ffd147', core: '#fff7d1', filter: 'url(#glowGold)', cls: 'alt-1' },
-        { fill: '#22e07c', core: '#d4ffea', filter: 'url(#glowGreen)', cls: 'alt-2' },
-        { fill: '#bceeff', core: '#ffffff', filter: 'url(#glowIce)', cls: 'alt-3' }
+        { color: '#ff2a3c', halo: 'url(#haloRed)' },
+        { color: '#ffd147', halo: 'url(#haloGold)' },
+        { color: '#22e07c', halo: 'url(#haloGreen)' },
+        { color: '#bae6fd', halo: 'url(#haloIce)' }
       ];
 
       const segments = 16;
@@ -1079,18 +1111,26 @@
         const x1 = i * step;
         const x2 = (i + 1) * step;
         const midX = (x1 + x2) / 2;
-        const sagY = 18 + (i % 2 === 0 ? 5 : 2);
+        const sagY = 20 + (i % 2 === 0 ? 5 : 2);
         wirePath += (i === 0 ? `M ${x1} 2 ` : '') + `Q ${midX} ${sagY} ${x2} 2 `;
 
-        // Place 2 bulbs along each scalloped sag
         [0.32, 0.68].forEach((t, idx) => {
           const bx = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * midX + t * t * x2;
           const by = (1 - t) * (1 - t) * 2 + 2 * (1 - t) * t * sagY + t * t * 2;
-          const color = palette[(i * 2 + idx) % palette.length];
+          const spec = palette[(i * 2 + idx) % palette.length];
 
           const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-          g.setAttribute('class', `bulb-glow ${color.cls}`);
-          g.setAttribute('filter', color.filter);
+          g.setAttribute('class', 'xmas-bulb');
+          g.style.setProperty('--bulb-color', spec.color);
+
+          // Radial ambient light bloom around bulb
+          const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          halo.setAttribute('class', 'bulb-halo');
+          halo.setAttribute('cx', bx.toFixed(1));
+          halo.setAttribute('cy', (by + 12).toFixed(1));
+          halo.setAttribute('r', '26');
+          halo.setAttribute('fill', spec.halo);
+          g.appendChild(halo);
 
           // Socket cap
           const socket = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
@@ -1104,22 +1144,25 @@
 
           // Glass bulb body
           const bulb = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+          bulb.setAttribute('class', 'bulb-glass');
           bulb.setAttribute('cx', bx.toFixed(1));
           bulb.setAttribute('cy', (by + 11).toFixed(1));
           bulb.setAttribute('rx', '5.5');
           bulb.setAttribute('ry', '8.5');
-          bulb.setAttribute('fill', color.fill);
           g.appendChild(bulb);
 
-          // Bright filament highlight
-          const highlight = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          highlight.setAttribute('cx', (bx - 1.5).toFixed(1));
-          highlight.setAttribute('cy', (by + 9).toFixed(1));
-          highlight.setAttribute('r', '1.8');
-          highlight.setAttribute('fill', color.core);
-          g.appendChild(highlight);
+          // Hot white filament core inside bulb
+          const filament = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+          filament.setAttribute('class', 'bulb-filament');
+          filament.setAttribute('cx', bx.toFixed(1));
+          filament.setAttribute('cy', (by + 10.5).toFixed(1));
+          filament.setAttribute('rx', '2');
+          filament.setAttribute('ry', '4.2');
+          filament.setAttribute('fill', '#ffffff');
+          g.appendChild(filament);
 
           container.appendChild(g);
+          bulbElements.push(g);
         });
       }
 
@@ -1131,62 +1174,243 @@
       container.insertBefore(wire, container.firstChild);
     })();
 
-    // Gentle Snowfall Canvas (Active when Dark Mode + Christmas Season)
-    (function initSnow() {
-      const canvas = document.getElementById('snowCanvas');
-      if (!canvas || prefersReducedMotion) return;
-      const ctx = canvas.getContext('2d');
+    const lightSequences = [
+      { id: 'auto', name: 'Auto' },
+      { id: 'linear', name: 'Linear Chase' },
+      { id: 'alternate', name: 'Alternating' },
+      { id: 'wave', name: 'Wave' },
+      { id: 'sparkle', name: 'Sparkle' }
+    ];
+    let seqIndex = 0;
+    const seqToggle = document.getElementById('seqToggle');
+    const seqLabel = document.getElementById('seqLabel');
 
-      let w = canvas.width = window.innerWidth;
-      let h = canvas.height = window.innerHeight;
+    seqToggle.addEventListener('click', () => {
+      seqIndex = (seqIndex + 1) % lightSequences.length;
+      seqLabel.textContent = lightSequences[seqIndex].name;
+    });
 
-      window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      });
+    let lightStep = 0;
+    const sparkleStates = bulbElements.map(() => Math.random() > 0.45);
 
-      const flakes = Array.from({ length: 65 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: 1.2 + Math.random() * 2.6,
-        vy: 0.55 + Math.random() * 1.15,
-        vx: -0.35 + Math.random() * 0.7,
-        phase: Math.random() * Math.PI * 2,
-        alpha: 0.25 + Math.random() * 0.55
-      }));
+    setInterval(() => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const isXmas = getActiveSeasonId() === 'christmas';
+      if (!isDark || !isXmas || bulbElements.length === 0) return;
 
-      function drawSnow() {
-        const isFestiveDark =
-          document.documentElement.getAttribute('data-theme') === 'dark' &&
-          document.documentElement.getAttribute('data-season') === 'christmas';
+      lightStep++;
+      const selected = lightSequences[seqIndex].id;
+      const activeMode = selected === 'auto'
+        ? ['linear', 'alternate', 'wave', 'sparkle'][Math.floor(lightStep / 24) % 4]
+        : selected;
 
-        ctx.clearRect(0, 0, w, h);
-        if (isFestiveDark) {
-          for (const f of flakes) {
-            f.phase += 0.015;
-            f.y += f.vy;
-            f.x += f.vx + Math.sin(f.phase) * 0.35;
-
-            if (f.y > h + 10) {
-              f.y = -10;
-              f.x = Math.random() * w;
-            }
-            if (f.x > w + 10) f.x = -10;
-            if (f.x < -10) f.x = w + 10;
-
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 250, 252, ${f.alpha})`;
-            ctx.fill();
-          }
+      bulbElements.forEach((bulb, i) => {
+        let on = false;
+        if (activeMode === 'linear') {
+          // Running chase: 3 lit bulbs moving linearly with 2 unlit bulbs
+          on = ((i - lightStep) % 5 + 5) % 5 < 3;
+        } else if (activeMode === 'alternate') {
+          // Classic alternating odd / even bulbs turning on and off
+          const phase = Math.floor(lightStep / 3) % 2;
+          on = (i % 2) === phase;
+        } else if (activeMode === 'wave') {
+          // Smooth expanding & contracting wave along the string
+          on = Math.sin(i * 0.45 - lightStep * 0.45) > -0.15;
+        } else if (activeMode === 'sparkle') {
+          // Random realistic filament flicker
+          if (Math.random() < 0.28) sparkleStates[i] = !sparkleStates[i];
+          on = sparkleStates[i];
         }
-        requestAnimationFrame(drawSnow);
-      }
-      requestAnimationFrame(drawSnow);
-    })();
+        bulb.classList.toggle('is-on', on);
+      });
+    }, 170);
 
     // =========================================================================
-    // 1. REALISTIC 3D LANYARD + SPRING PENDULUM PHYSICS ENGINE
+    // 2. ALL-SEASON PARTICLE ENGINE (SNOW, BLOSSOMS, SUMMER MOTES, RAIN)
+    // =========================================================================
+    const seasonCanvas = document.getElementById('seasonCanvas');
+    const sCtx = seasonCanvas.getContext('2d');
+    let cw = seasonCanvas.width = window.innerWidth;
+    let ch = seasonCanvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      cw = seasonCanvas.width = window.innerWidth;
+      ch = seasonCanvas.height = window.innerHeight;
+    });
+
+    let particles = [];
+    let rainRipples = [];
+
+    function resetSeasonParticles(seasonId) {
+      particles = [];
+      rainRipples = [];
+
+      if (seasonId === 'christmas') {
+        // Layered snow (near, mid, far flakes)
+        for (let i = 0; i < 85; i++) {
+          const depth = 0.4 + Math.random() * 0.9;
+          particles.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            r: (1.2 + Math.random() * 2.4) * depth,
+            vy: (0.65 + Math.random() * 1.1) * depth,
+            vx: (-0.3 + Math.random() * 0.6) * depth,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.35 + depth * 0.45
+          });
+        }
+      } else if (seasonId === 'spring') {
+        // Drifting cherry blossom petals
+        for (let i = 0; i < 38; i++) {
+          particles.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            size: 5 + Math.random() * 5,
+            vy: 0.8 + Math.random() * 1.1,
+            vx: 0.4 + Math.random() * 0.8,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.04,
+            phase: Math.random() * Math.PI * 2,
+            tint: Math.random() > 0.35 ? 'rgba(255, 165, 186, 0.72)' : 'rgba(255, 214, 224, 0.8)'
+          });
+        }
+      } else if (seasonId === 'summer') {
+        // Floating golden warm light motes
+        for (let i = 0; i < 42; i++) {
+          particles.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            r: 2 + Math.random() * 4.5,
+            vy: -0.25 - Math.random() * 0.45,
+            vx: (Math.random() - 0.5) * 0.4,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.25 + Math.random() * 0.45
+          });
+        }
+      } else if (seasonId === 'monsoon') {
+        // Slanted rain streaks
+        for (let i = 0; i < 110; i++) {
+          particles.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            len: 14 + Math.random() * 18,
+            vy: 11 + Math.random() * 7,
+            vx: -2.2 - Math.random() * 1.2,
+            alpha: 0.22 + Math.random() * 0.35
+          });
+        }
+      }
+    }
+
+    // Initialize season on load
+    applySeason(null);
+
+    function renderSeasonCanvas() {
+      const seasonId = getActiveSeasonId();
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+      sCtx.clearRect(0, 0, cw, ch);
+
+      if (seasonId === 'christmas' && isDark) {
+        for (const p of particles) {
+          p.phase += 0.018;
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.phase) * 0.4;
+          if (p.y > ch + 10) { p.y = -10; p.x = Math.random() * cw; }
+          if (p.x > cw + 10) p.x = -10;
+          if (p.x < -10) p.x = cw + 10;
+
+          sCtx.beginPath();
+          sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          sCtx.fillStyle = `rgba(255, 250, 252, ${p.alpha})`;
+          sCtx.fill();
+        }
+      } else if (seasonId === 'spring') {
+        for (const p of particles) {
+          p.phase += 0.02;
+          p.rot += p.vRot;
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.phase) * 0.7;
+          if (p.y > ch + 15) { p.y = -15; p.x = Math.random() * cw; }
+          if (p.x > cw + 15) p.x = -15;
+
+          sCtx.save();
+          sCtx.translate(p.x, p.y);
+          sCtx.rotate(p.rot);
+          sCtx.beginPath();
+          sCtx.moveTo(0, -p.size * 0.5);
+          sCtx.bezierCurveTo(p.size * 0.6, -p.size * 0.5, p.size * 0.6, p.size * 0.5, 0, p.size * 0.7);
+          sCtx.bezierCurveTo(-p.size * 0.6, p.size * 0.5, -p.size * 0.6, -p.size * 0.5, 0, -p.size * 0.5);
+          sCtx.fillStyle = p.tint;
+          sCtx.fill();
+          sCtx.restore();
+        }
+      } else if (seasonId === 'summer') {
+        for (const p of particles) {
+          p.phase += 0.025;
+          p.y += p.vy;
+          p.x += p.vx + Math.cos(p.phase) * 0.3;
+          if (p.y < -15) { p.y = ch + 15; p.x = Math.random() * cw; }
+          if (p.x > cw + 15) p.x = -15;
+          if (p.x < -15) p.x = cw + 15;
+
+          const pulseAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.phase * 1.5));
+          sCtx.beginPath();
+          sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          sCtx.fillStyle = isDark
+            ? `rgba(255, 190, 75, ${pulseAlpha})`
+            : `rgba(235, 130, 30, ${pulseAlpha * 0.85})`;
+          sCtx.fill();
+        }
+      } else if (seasonId === 'monsoon') {
+        sCtx.lineWidth = 1.2;
+        sCtx.lineCap = 'round';
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y > ch - 12) {
+            if (Math.random() < 0.25 && rainRipples.length < 35) {
+              rainRipples.push({ x: p.x, y: ch - 8 - Math.random() * 14, r: 1, alpha: 0.45 });
+            }
+            p.y = -20;
+            p.x = Math.random() * (cw + 120);
+          }
+          if (p.x < -40) p.x = cw + 40;
+
+          sCtx.beginPath();
+          sCtx.moveTo(p.x, p.y);
+          sCtx.lineTo(p.x + p.vx * 1.3, p.y + p.len);
+          sCtx.strokeStyle = isDark
+            ? `rgba(186, 214, 245, ${p.alpha})`
+            : `rgba(95, 115, 140, ${p.alpha})`;
+          sCtx.stroke();
+        }
+
+        // Subtle splash ripples near bottom
+        for (let i = rainRipples.length - 1; i >= 0; i--) {
+          const rp = rainRipples[i];
+          rp.r += 0.65;
+          rp.alpha -= 0.02;
+          if (rp.alpha <= 0) {
+            rainRipples.splice(i, 1);
+            continue;
+          }
+          sCtx.beginPath();
+          sCtx.ellipse(rp.x, rp.y, rp.r * 2.2, rp.r * 0.55, 0, 0, Math.PI * 2);
+          sCtx.strokeStyle = isDark
+            ? `rgba(186, 214, 245, ${rp.alpha})`
+            : `rgba(95, 115, 140, ${rp.alpha})`;
+          sCtx.stroke();
+        }
+      }
+
+      requestAnimationFrame(renderSeasonCanvas);
+    }
+    requestAnimationFrame(renderSeasonCanvas);
+
+    // =========================================================================
+    // 3. REALISTIC 3D LANYARD + SPRING PENDULUM PHYSICS ENGINE
     // =========================================================================
     const idStage = document.getElementById('idStage');
     const badgeRig = document.getElementById('badgeRig');
@@ -1329,8 +1553,8 @@
       clock += 0.03;
 
       if (!isDragging) {
-        const ambientSwayX = prefersReducedMotion ? 0 : Math.sin(clock) * 3.5;
-        const ambientSwayY = prefersReducedMotion ? 0 : Math.cos(clock * 1.3) * 2;
+        const ambientSwayX = Math.sin(clock) * 3.5;
+        const ambientSwayY = Math.cos(clock * 1.3) * 2;
 
         const stiffness = 0.085;
         const damping = 0.84;
@@ -1365,7 +1589,7 @@
     requestAnimationFrame(animateBadge);
 
     // =========================================================================
-    // 2. NAVIGATION, SCROLL REVEAL & FOOTER
+    // 4. NAVIGATION, SCROLL REVEAL & FOOTER
     // =========================================================================
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
