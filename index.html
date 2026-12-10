@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#0b0b0d">
   <meta name="description" content="Personal portfolio showcasing web and software development projects, skills, background, and contact details.">
   <title>John Lloyd — Developer Portfolio</title>
+  <!-- Browser Tab Icon (uses your ID photo in assets/id-photo.jpg) -->
+  <link rel="icon" type="image/jpeg" href="assets/id-photo.jpg">
+  <link rel="apple-touch-icon" href="assets/id-photo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,6 +26,7 @@
       --surface-dark: #111215;
       --card-grad-start: #ffffff;
       --card-grad-end: #efe9ec;
+      --photo-bg: #f7f6f8;
       --dot-color: #b7aeb4;
       --header-bg: rgba(246, 244, 244, 0.88);
       --mono: "DM Mono", monospace;
@@ -42,8 +46,9 @@
       --surface-dark: #16161b;
       --card-grad-start: #1a191f;
       --card-grad-end: #101014;
+      --photo-bg: #f4f3f6;
       --dot-color: #3a353c;
-      --header-bg: rgba(11, 11, 13, 0.86);
+      --header-bg: rgba(11, 11, 13, 0.88);
       --shadow: 0 28px 75px rgba(0, 0, 0, 0.55);
     }
 
@@ -52,15 +57,23 @@
     html[data-season="spring"]    { --accent: #d91e4a; --accent-soft: #ff6b8b; }
     html[data-season="summer"]    { --accent: #e02424; --accent-soft: #ff6b3d; }
     html[data-season="monsoon"]   { --accent: #c81e2b; --accent-soft: #f43f5e; }
+    html[data-season="horror"]    { --accent: #c91422; --accent-soft: #ff3b49; }
+
+    html[data-theme="dark"][data-season="horror"] {
+      --bg: #070607;
+      --paper: #120e10;
+      --line: #2c181c;
+      --accent-tint: #2c0d11;
+    }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
     body {
       font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.35s ease, color 0.35s ease;
     }
@@ -107,7 +120,69 @@
       opacity: 1;
     }
 
-    /* Seasonal Particle Canvas (Snow, Blossoms, Sun Motes, Rain) */
+    /* Ghost Month / Horror Vignette & Webs */
+    .horror-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 22;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 46%, rgba(120, 6, 14, 0.25) 100%);
+      transition: opacity 0.6s ease;
+    }
+    html[data-season="horror"] .horror-vignette {
+      opacity: 1;
+      animation: horrorPulse 4.5s ease-in-out infinite alternate;
+    }
+    html[data-theme="dark"][data-season="horror"] .horror-vignette {
+      background: radial-gradient(circle at 50% 45%, transparent 40%, rgba(155, 8, 18, 0.36) 100%);
+    }
+    @keyframes horrorPulse {
+      0% { opacity: 0.72; }
+      100% { opacity: 1; }
+    }
+
+    .horror-webs-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    html[data-season="horror"] .horror-webs-layer {
+      opacity: 1;
+    }
+    .web-corner-left {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      width: 170px;
+      height: 170px;
+    }
+    .web-corner-right {
+      position: fixed;
+      top: 72px;
+      right: 0;
+      width: 150px;
+      height: 150px;
+      transform: scaleX(-1);
+    }
+    .spider-drop {
+      position: fixed;
+      top: 74px;
+      right: 16%;
+      width: 34px;
+      height: 118px;
+      transform-origin: top center;
+      animation: spiderSwing 5.2s ease-in-out infinite;
+    }
+    @keyframes spiderSwing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    /* Seasonal Particle Canvas */
     #seasonCanvas {
       position: fixed;
       inset: 0;
@@ -123,7 +198,7 @@
       top: 74px;
       left: 0;
       right: 0;
-      height: 68px;
+      height: 62px;
       z-index: 26;
       pointer-events: none;
       opacity: 0;
@@ -140,7 +215,6 @@
       overflow: visible;
     }
 
-    /* Individual Bulb States: Off (dark glass) vs On (bright glowing halo) */
     .xmas-bulb .bulb-halo {
       opacity: 0;
       transform: scale(0.6);
@@ -179,11 +253,12 @@
       z-index: 30;
       background: var(--header-bg);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
       transition: background-color 0.35s ease, border-color 0.35s ease;
     }
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.07em; display: inline-flex; align-items: center; flex-shrink: 0; }
+    .brand { font-weight: 800; font-size: 1.18rem; letter-spacing: -0.07em; display: inline-flex; align-items: center; flex-shrink: 0; }
     .brand b {
       display: inline-grid;
       place-items: center;
@@ -200,18 +275,18 @@
     .links { display: flex; gap: 24px; color: var(--muted); font-size: 0.85rem; }
     .links a:hover { color: var(--accent-soft); }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .control-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 13px;
+      gap: 6px;
+      padding: 9px 12px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--paper);
       color: var(--ink);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -227,9 +302,9 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
     }
 
-    /* Sequence selector only visible when Christmas + Dark mode is active */
     #seqToggle {
       display: none;
       border-color: rgba(230, 34, 47, 0.45);
@@ -279,30 +354,31 @@
 
     .menu {
       display: none;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border: 1px solid var(--line);
       border-radius: 50%;
       background: var(--paper);
       color: var(--ink);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Hero */
     .hero {
-      min-height: 680px;
+      min-height: 670px;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
-      gap: 25px;
-      padding: 68px 0 90px;
+      gap: 28px;
+      padding: 74px 0 88px;
     }
     h1 {
-      font-size: clamp(3.4rem, 7.5vw, 6.3rem);
+      font-size: clamp(3.1rem, 7.2vw, 6.2rem);
       line-height: 0.99;
       letter-spacing: -0.085em;
       font-weight: 700;
-      margin: 24px 0;
+      margin: 22px 0;
     }
     h1 em { font-family: Georgia, serif; font-weight: 400; color: var(--accent-soft); }
     .marker { position: relative; white-space: nowrap; z-index: 0; }
@@ -320,8 +396,8 @@
     }
     .lead { max-width: 540px; color: var(--muted); font-size: 1rem; line-height: 1.85; }
     .lead strong { color: var(--ink); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
-    .meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 38px; color: var(--muted); font-size: 0.77rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 34px; color: var(--muted); font-size: 0.77rem; }
     .status { display: inline-flex; align-items: center; gap: 8px; }
     .status i {
       width: 8px;
@@ -333,7 +409,8 @@
 
     /* 3D Lanyard & Interactive Badge Stage */
     .id-stage {
-      min-height: 580px;
+      min-height: 575px;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -422,8 +499,8 @@
     }
 
     .id-card {
-      width: min(325px, 84vw);
-      height: 435px;
+      width: min(326px, 84vw);
+      height: 438px;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.75s cubic-bezier(0.22, 0.8, 0.24, 1);
@@ -462,13 +539,13 @@
       inset: 0;
       pointer-events: none;
       z-index: 9;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, 0.42) 0%, rgba(255, 77, 90, 0.08) 42%, transparent 72%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, 0.35) 0%, rgba(255, 77, 90, 0.06) 42%, transparent 72%);
       mix-blend-mode: overlay;
     }
 
     .id-front {
       background: linear-gradient(155deg, var(--card-grad-start) 0%, var(--card-grad-end) 100%);
-      padding: 28px 22px 20px;
+      padding: 28px 20px 19px;
       display: flex;
       flex-direction: column;
     }
@@ -504,49 +581,55 @@
       box-shadow: 0 4px 12px rgba(225, 29, 42, 0.35);
     }
 
+    /* Properly Aligned ID Portrait Frame */
     .photo-frame {
       flex: 1;
-      margin: 14px 0 14px;
+      margin: 12px 0 13px;
       border-radius: 18px;
-      background: linear-gradient(145deg, var(--accent-tint), rgba(225, 29, 42, 0.12));
-      border: 1px solid rgba(225, 29, 42, 0.22);
+      background: var(--photo-bg);
+      border: 1px solid rgba(225, 29, 42, 0.24);
       position: relative;
       overflow: hidden;
-      display: grid;
-      place-items: center;
-      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 8px 10px 0;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.12);
     }
     .photo-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      object-fit: contain;
+      object-position: center bottom;
       display: block;
       pointer-events: none;
+      filter: contrast(1.03);
     }
     .photo-placeholder {
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
+      padding: 18px;
       color: var(--ink);
       gap: 8px;
     }
-    .photo-placeholder svg { width: 44px; height: 44px; color: var(--accent); opacity: 0.8; }
+    .photo-placeholder svg { width: 42px; height: 42px; color: var(--accent); opacity: 0.85; }
     .photo-placeholder span { font: 0.64rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
     .photo-placeholder small { font-size: 0.72rem; color: var(--muted); max-width: 190px; line-height: 1.4; }
 
-    .id-name { font-size: 1.3rem; letter-spacing: -0.05em; font-weight: 800; line-height: 1.15; }
+    .id-name { font-size: 1.28rem; letter-spacing: -0.05em; font-weight: 800; line-height: 1.15; }
     .id-role { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
     .id-bottom {
       display: flex;
       justify-content: space-between;
       align-items: end;
       border-top: 1px solid var(--line);
-      padding-top: 12px;
-      margin-top: 12px;
+      padding-top: 11px;
+      margin-top: 11px;
     }
     .id-bottom small {
       display: block;
@@ -561,6 +644,7 @@
       height: 36px;
       border: 4px solid var(--accent);
       background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0/7px 7px;
+      flex-shrink: 0;
     }
 
     .back-heading { font: 0.65rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); margin-top: 4px; }
@@ -596,9 +680,9 @@
     }
 
     /* Sections */
-    .section { padding: 100px 0; border-top: 1px solid var(--line); }
+    .section { padding: 96px 0; border-top: 1px solid var(--line); }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 40px; }
-    .section-head h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.07em; margin-top: 13px; }
+    .section-head h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.07em; margin-top: 13px; }
     .section-head p { max-width: 370px; color: var(--muted); font-size: 0.88rem; }
 
     .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
@@ -614,7 +698,7 @@
       box-shadow: var(--shadow);
       border-color: rgba(225, 29, 42, 0.45);
     }
-    .visual { min-height: 230px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .visual { min-height: 220px; display: grid; place-items: center; position: relative; overflow: hidden; }
     .v1 { background: linear-gradient(135deg, rgba(225, 29, 42, 0.14), var(--paper)); }
     .v2 { background: linear-gradient(135deg, rgba(18, 18, 20, 0.12), rgba(225, 29, 42, 0.08)); }
     .v3 { background: linear-gradient(135deg, rgba(225, 29, 42, 0.18), rgba(18, 18, 20, 0.08)); }
@@ -622,7 +706,7 @@
 
     .window {
       width: 76%;
-      min-height: 165px;
+      min-height: 160px;
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 13px;
@@ -637,15 +721,15 @@
     .line.short { width: 43%; }
     .line.mid { width: 68%; }
     .blocks { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 7px; margin-top: 13px; }
-    .blocks i { height: 60px; border-radius: 7px; background: rgba(225, 29, 42, 0.14); border: 1px solid rgba(225, 29, 42, 0.18); }
+    .blocks i { height: 58px; border-radius: 7px; background: rgba(225, 29, 42, 0.14); border: 1px solid rgba(225, 29, 42, 0.18); }
     .blocks i:nth-child(2) { background: rgba(255, 77, 90, 0.22); }
     .blocks i:nth-child(3) { background: rgba(128, 128, 138, 0.15); }
-    .visual-label { position: absolute; right: 18px; bottom: 15px; color: var(--muted); font: 0.62rem var(--mono); }
+    .visual-label { position: absolute; right: 16px; bottom: 13px; color: var(--muted); font: 0.6rem var(--mono); }
 
-    .project-info { padding: 23px 25px 26px; }
+    .project-info { padding: 22px 24px 25px; }
     .project-title { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
-    .project h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.045em; }
-    .project p { margin: 10px 0 17px; color: var(--muted); font-size: 0.85rem; line-height: 1.75; }
+    .project h3 { font-size: 1.22rem; line-height: 1.25; letter-spacing: -0.045em; }
+    .project p { margin: 10px 0 16px; color: var(--muted); font-size: 0.85rem; line-height: 1.75; }
     .arrow {
       width: 34px;
       height: 34px;
@@ -713,7 +797,7 @@
       pointer-events: none;
     }
     .contact-panel .eyebrow { color: #d6cdd0; }
-    .contact-panel h2 { font-size: clamp(2.3rem, 5vw, 4.3rem); line-height: 1.02; letter-spacing: -0.075em; max-width: 650px; margin: 18px 0; }
+    .contact-panel h2 { font-size: clamp(2.2rem, 5vw, 4.3rem); line-height: 1.02; letter-spacing: -0.075em; max-width: 650px; margin: 18px 0; }
     .contact-panel p { max-width: 500px; color: #c7bfc2; font-size: 0.88rem; }
     .contact-panel .button {
       position: relative;
@@ -735,7 +819,7 @@
       display: flex;
       justify-content: space-between;
       gap: 15px;
-      padding: 28px 0 35px;
+      padding: 28px 0 36px;
       color: var(--muted);
       font: 0.65rem var(--mono);
       letter-spacing: 0.08em;
@@ -746,8 +830,8 @@
     .reveal.visible { opacity: 1; transform: none; }
     .top {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
+      right: 18px;
+      bottom: 18px;
       z-index: 28;
       width: 42px;
       height: 42px;
@@ -763,61 +847,112 @@
     }
     .top.show { opacity: 1; pointer-events: auto; }
 
-    @media (max-width: 980px) {
-      .links { gap: 16px; }
+    /* Tablet & Smaller Laptop */
+    @media (max-width: 1024px) {
+      .links { gap: 16px; font-size: 0.82rem; }
+      .control-pill { padding: 8px 10px; font-size: 0.7rem; }
+      .pill-button { padding: 10px 14px; font-size: 0.76rem; }
     }
-    @media (max-width: 850px) {
-      .hero { grid-template-columns: 1fr; padding-top: 55px; }
-      .id-stage { min-height: 560px; }
-      .skills-layout { grid-template-columns: 1fr; gap: 30px; }
-      .about-grid { gap: 30px; }
-      .contact-panel { grid-template-columns: 1fr; align-items: start; }
-      .contact-panel .button { width: max-content; }
-    }
-    @media (max-width: 650px) {
-      .wrap { width: calc(100% - 34px); }
-      .nav { min-height: 66px; }
-      .links {
-        display: none;
-        position: absolute;
-        top: 65px;
-        left: 17px;
-        right: 17px;
+
+    /* Stack Hero & Adjust Grid */
+    @media (max-width: 880px) {
+      .links { display: none; }
+      .links.open {
+        display: flex;
+        position: fixed;
+        top: 66px;
+        left: 16px;
+        right: 16px;
         padding: 20px;
         background: var(--paper);
         border: 1px solid var(--line);
         border-radius: 18px;
         box-shadow: var(--shadow);
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
+        z-index: 35;
       }
-      .links.open { display: flex; }
+      .menu { display: inline-grid; place-items: center; }
       .nav-actions > .pill-button { display: none; }
-      .menu { display: block; }
-      .christmas-lights-bar { top: 64px; }
-      .hero { padding: 52px 0 55px; min-height: 0; }
-      .hero h1 { font-size: clamp(3.1rem, 14vw, 4.8rem); }
-      .lead { font-size: 0.92rem; }
-      .id-stage { min-height: 540px; }
-      .section { padding: 75px 0; }
-      .section-head { display: block; margin-bottom: 28px; }
-      .section-head p { margin-top: 13px; }
-      .projects { grid-template-columns: 1fr; }
-      .visual { min-height: 210px; }
-      .skill-groups { grid-template-columns: 1fr; gap: 22px; }
-      .about-grid { grid-template-columns: 1fr; gap: 22px; }
-      .about-copy { font-size: 1.08rem; }
-      .timeline-item { grid-template-columns: 82px 1fr; }
-      .contact-panel { padding: 30px 23px; border-radius: 22px; }
-      .contact-panel h2 { font-size: 2.8rem; }
-      footer { flex-direction: column; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 68px 0 64px;
+        min-height: 0;
+      }
+      .id-stage { min-height: 545px; }
+      .skills-layout { grid-template-columns: 1fr; gap: 30px; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .contact-panel { grid-template-columns: 1fr; align-items: start; }
+      .contact-panel .button { width: max-content; }
     }
-    @media (max-width: 380px) {
-      .wrap { width: calc(100% - 28px); }
+
+    /* Phone Screens */
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav { min-height: 64px; gap: 8px; }
+      .brand { font-size: 1.05rem; }
+      .brand b { width: 27px; height: 27px; margin-right: 6px; font-size: 0.72rem; border-radius: 8px; }
+      .nav-actions { gap: 6px; }
+      .control-pill { padding: 7px 9px; font-size: 0.66rem; gap: 5px; }
+      .christmas-lights-bar { top: 62px; height: 48px; }
+      .web-corner-left, .web-corner-right { top: 62px; width: 105px; height: 105px; }
+      .spider-drop { top: 62px; height: 84px; }
+
+      .hero { padding: 66px 0 48px; gap: 28px; }
+      .hero h1 { font-size: clamp(2.85rem, 13vw, 4.3rem); margin: 16px 0; }
+      .marker:after { height: 10px; bottom: 4px; }
+      .lead { font-size: 0.93rem; line-height: 1.75; }
+      .actions { margin-top: 22px; gap: 10px; }
+      .actions .button { flex: 1 1 auto; padding: 11px 15px; font-size: 0.78rem; }
+      .meta { margin-top: 24px; gap: 10px 16px; font-size: 0.73rem; }
+
+      .id-stage { min-height: 500px; }
+      .orbit { top: 82px; width: min(320px, 94vw); }
+      .badge-rig { margin-top: 102px; }
+      .id-card { width: min(296px, 84vw); height: 398px; }
+      .id-front { padding: 26px 17px 17px; }
+      .photo-frame { margin: 10px 0 11px; border-radius: 15px; padding: 6px 8px 0; }
+      .id-name { font-size: 1.15rem; }
+      .id-role { font-size: 0.69rem; }
+      .id-bottom { padding-top: 9px; margin-top: 9px; }
+      .id-bottom strong { font-size: 0.66rem; }
+      .qr { width: 32px; height: 32px; }
+      .id-hint { margin-top: 14px; font-size: 0.58rem; }
+
+      .section { padding: 68px 0; }
+      .section-head { display: block; margin-bottom: 26px; }
+      .section-head p { margin-top: 10px; font-size: 0.84rem; }
+      .projects { grid-template-columns: 1fr; gap: 16px; }
+      .visual { min-height: 185px; }
+      .window { width: 82%; min-height: 140px; padding: 12px; }
+      .blocks i { height: 46px; }
+      .project-info { padding: 18px 19px 21px; }
+      .project h3 { font-size: 1.12rem; }
+      .project p { font-size: 0.82rem; margin: 8px 0 14px; }
+
+      .skill-groups { grid-template-columns: 1fr; gap: 20px; }
+      .about-copy { font-size: 1.04rem; line-height: 1.7; }
+      .timeline-item { grid-template-columns: 80px 1fr; gap: 12px; padding: 14px 0; }
+
+      .contact-panel { padding: 26px 20px; border-radius: 22px; }
+      .contact-panel h2 { font-size: clamp(2.1rem, 9.5vw, 2.9rem); margin: 14px 0; }
+      .contact-panel p { font-size: 0.84rem; }
+      .socials { gap: 14px; margin-top: 18px; }
+
+      footer { flex-direction: column; gap: 6px; padding: 24px 0 30px; font-size: 0.6rem; }
+      .top { right: 14px; bottom: 14px; width: 38px; height: 38px; }
+    }
+
+    /* Very Small Phones (<= 375px) */
+    @media (max-width: 375px) {
+      .wrap { width: calc(100% - 24px); }
+      #seqToggle { display: none !important; }
+      .control-pill { padding: 6px 8px; font-size: 0.62rem; }
       .actions .button { width: 100%; }
-      .id-card { height: 415px; }
-      .id-stage { min-height: 515px; }
-      .contact-panel h2 { font-size: 2.35rem; }
+      .id-card { width: min(272px, 86vw); height: 376px; }
+      .id-stage { min-height: 475px; }
     }
   </style>
 </head>
@@ -825,7 +960,26 @@
   <!-- Summer Sun Glow -->
   <div class="summer-sun-glow" aria-hidden="true"></div>
 
-  <!-- Seasonal Particle Canvas (Snow, Blossoms, Sun Motes, Rain) -->
+  <!-- Ghost Month / Horror Vignette & Spider Webs -->
+  <div class="horror-vignette" aria-hidden="true"></div>
+  <div class="horror-webs-layer" aria-hidden="true">
+    <svg class="web-corner-left" viewBox="0 0 170 170" fill="none">
+      <path d="M0 0 L170 55 M0 0 L145 145 M0 0 L55 170 M0 0 L95 165 M0 0 L165 95" stroke="rgba(255,255,255,0.22)" stroke-width="1.1"/>
+      <path d="M36 0 Q34 36 0 36 M72 0 Q68 68 0 72 M108 0 Q102 102 0 108 M144 0 Q136 136 0 144" stroke="rgba(255,255,255,0.2)" stroke-width="1.1" fill="none"/>
+    </svg>
+    <svg class="web-corner-right" viewBox="0 0 150 150" fill="none">
+      <path d="M0 0 L150 48 M0 0 L128 128 M0 0 L48 150 M0 0 L84 146 M0 0 L146 84" stroke="rgba(255,255,255,0.2)" stroke-width="1.1"/>
+      <path d="M32 0 Q30 32 0 32 M64 0 Q60 60 0 64 M96 0 Q90 90 0 96 M128 0 Q120 120 0 128" stroke="rgba(255,255,255,0.18)" stroke-width="1.1" fill="none"/>
+    </svg>
+    <svg class="spider-drop" viewBox="0 0 34 118" fill="none">
+      <line x1="17" y1="0" x2="17" y2="86" stroke="rgba(255,255,255,0.35)" stroke-width="1.1"/>
+      <circle cx="17" cy="92" r="5.5" fill="#18161a" stroke="#ff3b49" stroke-width="1"/>
+      <circle cx="17" cy="99" r="7.5" fill="#121014" stroke="#ff3b49" stroke-width="1"/>
+      <path d="M12 91 L4 84 M11 95 L2 94 M12 99 L4 106 M14 103 L8 112 M22 91 L30 84 M23 95 L32 94 M22 99 L30 106 M20 103 L26 112" stroke="#e5dce0" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Seasonal Particle Canvas (Snow, Ghost Month Sprites, Blossoms, Summer, Rain) -->
   <canvas id="seasonCanvas" aria-hidden="true"></canvas>
 
   <!-- Realistic Multi-Sequence Hanging Christmas Lights (Active in Dark Mode + Christmas) -->
@@ -1024,14 +1178,16 @@
     function detectSeason(date = new Date()) {
       const m = date.getMonth() + 1;
       if (m === 12) return { id: 'christmas', label: 'Christmas edition' };
+      if (m === 11) return { id: 'horror', label: 'Ghost month edition' };
       if (m >= 1 && m <= 2) return { id: 'spring', label: 'Spring & bloom edition' };
       if (m >= 3 && m <= 5) return { id: 'summer', label: 'Summer edition' };
       return { id: 'monsoon', label: 'Rainy & autumn edition' };
     }
 
     const seasonOptions = [
-      null, // Auto (calendar month)
+      null,
       { id: 'christmas', name: 'Christmas', label: 'Christmas edition' },
+      { id: 'horror', name: 'Ghost Month', label: 'Ghost month edition' },
       { id: 'spring', name: 'Spring', label: 'Spring & bloom edition' },
       { id: 'summer', name: 'Summer', label: 'Summer edition' },
       { id: 'monsoon', name: 'Rainy', label: 'Rainy & autumn edition' }
@@ -1123,7 +1279,6 @@
           g.setAttribute('class', 'xmas-bulb');
           g.style.setProperty('--bulb-color', spec.color);
 
-          // Radial ambient light bloom around bulb
           const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
           halo.setAttribute('class', 'bulb-halo');
           halo.setAttribute('cx', bx.toFixed(1));
@@ -1132,7 +1287,6 @@
           halo.setAttribute('fill', spec.halo);
           g.appendChild(halo);
 
-          // Socket cap
           const socket = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
           socket.setAttribute('x', (bx - 3).toFixed(1));
           socket.setAttribute('y', (by - 1).toFixed(1));
@@ -1142,7 +1296,6 @@
           socket.setAttribute('fill', '#2a2a30');
           g.appendChild(socket);
 
-          // Glass bulb body
           const bulb = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
           bulb.setAttribute('class', 'bulb-glass');
           bulb.setAttribute('cx', bx.toFixed(1));
@@ -1151,7 +1304,6 @@
           bulb.setAttribute('ry', '8.5');
           g.appendChild(bulb);
 
-          // Hot white filament core inside bulb
           const filament = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
           filament.setAttribute('class', 'bulb-filament');
           filament.setAttribute('cx', bx.toFixed(1));
@@ -1207,17 +1359,13 @@
       bulbElements.forEach((bulb, i) => {
         let on = false;
         if (activeMode === 'linear') {
-          // Running chase: 3 lit bulbs moving linearly with 2 unlit bulbs
           on = ((i - lightStep) % 5 + 5) % 5 < 3;
         } else if (activeMode === 'alternate') {
-          // Classic alternating odd / even bulbs turning on and off
           const phase = Math.floor(lightStep / 3) % 2;
           on = (i % 2) === phase;
         } else if (activeMode === 'wave') {
-          // Smooth expanding & contracting wave along the string
           on = Math.sin(i * 0.45 - lightStep * 0.45) > -0.15;
         } else if (activeMode === 'sparkle') {
-          // Random realistic filament flicker
           if (Math.random() < 0.28) sparkleStates[i] = !sparkleStates[i];
           on = sparkleStates[i];
         }
@@ -1226,7 +1374,7 @@
     }, 170);
 
     // =========================================================================
-    // 2. ALL-SEASON PARTICLE ENGINE (SNOW, BLOSSOMS, SUMMER MOTES, RAIN)
+    // 2. ALL-SEASON PARTICLE ENGINE (SNOW, GHOST MONTH, BLOSSOMS, SUMMER, RAIN)
     // =========================================================================
     const seasonCanvas = document.getElementById('seasonCanvas');
     const sCtx = seasonCanvas.getContext('2d');
@@ -1244,12 +1392,13 @@
     function resetSeasonParticles(seasonId) {
       particles = [];
       rainRipples = [];
+      const countScale = cw < 640 ? 0.65 : 1;
 
       if (seasonId === 'christmas') {
-        // Layered snow (near, mid, far flakes)
-        for (let i = 0; i < 85; i++) {
+        for (let i = 0; i < Math.floor(85 * countScale); i++) {
           const depth = 0.4 + Math.random() * 0.9;
           particles.push({
+            kind: 'snow',
             x: Math.random() * cw,
             y: Math.random() * ch,
             r: (1.2 + Math.random() * 2.4) * depth,
@@ -1259,10 +1408,27 @@
             alpha: 0.35 + depth * 0.45
           });
         }
-      } else if (seasonId === 'spring') {
-        // Drifting cherry blossom petals
-        for (let i = 0; i < 38; i++) {
+      } else if (seasonId === 'horror') {
+        // Floating ghosts, pumpkins, bats & rising crimson embers
+        const kinds = ['ghost', 'pumpkin', 'bat', 'ember'];
+        const total = Math.floor(28 * countScale);
+        for (let i = 0; i < total; i++) {
+          const kind = i < 12 ? 'ember' : kinds[i % 3];
           particles.push({
+            kind,
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            size: kind === 'ember' ? (1.6 + Math.random() * 2.5) : (14 + Math.random() * 10),
+            vy: kind === 'ember' ? (-0.5 - Math.random() * 0.9) : (-0.25 + (Math.random() - 0.5) * 0.45),
+            vx: kind === 'bat' ? (0.6 + Math.random() * 0.9) : (-0.35 + Math.random() * 0.7),
+            phase: Math.random() * Math.PI * 2,
+            alpha: kind === 'ember' ? (0.35 + Math.random() * 0.45) : (0.52 + Math.random() * 0.3)
+          });
+        }
+      } else if (seasonId === 'spring') {
+        for (let i = 0; i < Math.floor(38 * countScale); i++) {
+          particles.push({
+            kind: 'petal',
             x: Math.random() * cw,
             y: Math.random() * ch,
             size: 5 + Math.random() * 5,
@@ -1275,9 +1441,9 @@
           });
         }
       } else if (seasonId === 'summer') {
-        // Floating golden warm light motes
-        for (let i = 0; i < 42; i++) {
+        for (let i = 0; i < Math.floor(42 * countScale); i++) {
           particles.push({
+            kind: 'mote',
             x: Math.random() * cw,
             y: Math.random() * ch,
             r: 2 + Math.random() * 4.5,
@@ -1288,9 +1454,9 @@
           });
         }
       } else if (seasonId === 'monsoon') {
-        // Slanted rain streaks
-        for (let i = 0; i < 110; i++) {
+        for (let i = 0; i < Math.floor(110 * countScale); i++) {
           particles.push({
+            kind: 'rain',
             x: Math.random() * cw,
             y: Math.random() * ch,
             len: 14 + Math.random() * 18,
@@ -1302,7 +1468,79 @@
       }
     }
 
-    // Initialize season on load
+    function drawGhost(p, isDark) {
+      const s = p.size;
+      sCtx.save();
+      sCtx.translate(p.x, p.y);
+      sCtx.globalAlpha = p.alpha;
+      sCtx.fillStyle = isDark ? '#f5f2f6' : '#2a242c';
+      sCtx.beginPath();
+      sCtx.arc(0, -s * 0.15, s * 0.45, Math.PI, 0);
+      sCtx.lineTo(s * 0.45, s * 0.55);
+      sCtx.lineTo(s * 0.22, s * 0.38);
+      sCtx.lineTo(0, s * 0.58);
+      sCtx.lineTo(-s * 0.22, s * 0.38);
+      sCtx.lineTo(-s * 0.45, s * 0.55);
+      sCtx.closePath();
+      sCtx.fill();
+
+      sCtx.fillStyle = '#d91e2a';
+      sCtx.beginPath();
+      sCtx.arc(-s * 0.15, -s * 0.12, s * 0.08, 0, Math.PI * 2);
+      sCtx.arc(s * 0.15, -s * 0.12, s * 0.08, 0, Math.PI * 2);
+      sCtx.fill();
+      sCtx.restore();
+    }
+
+    function drawPumpkin(p) {
+      const s = p.size * 0.95;
+      sCtx.save();
+      sCtx.translate(p.x, p.y);
+      sCtx.globalAlpha = p.alpha;
+      sCtx.fillStyle = '#e85d1a';
+      sCtx.beginPath();
+      sCtx.ellipse(0, s * 0.08, s * 0.52, s * 0.38, 0, 0, Math.PI * 2);
+      sCtx.fill();
+      sCtx.strokeStyle = '#9e2a0b';
+      sCtx.lineWidth = 1.2;
+      sCtx.beginPath();
+      sCtx.ellipse(0, s * 0.08, s * 0.22, s * 0.38, 0, 0, Math.PI * 2);
+      sCtx.stroke();
+
+      sCtx.fillStyle = '#2f7a3e';
+      sCtx.fillRect(-2, -s * 0.42, 4, s * 0.16);
+
+      sCtx.fillStyle = '#190d10';
+      sCtx.beginPath();
+      sCtx.moveTo(-s * 0.22, -s * 0.02);
+      sCtx.lineTo(-s * 0.1, -s * 0.14);
+      sCtx.lineTo(-s * 0.06, -s * 0.02);
+      sCtx.moveTo(s * 0.22, -s * 0.02);
+      sCtx.lineTo(s * 0.1, -s * 0.14);
+      sCtx.lineTo(s * 0.06, -s * 0.02);
+      sCtx.fill();
+      sCtx.restore();
+    }
+
+    function drawBat(p, isDark) {
+      const s = p.size;
+      const flap = Math.sin(p.phase * 4.2) * s * 0.22;
+      sCtx.save();
+      sCtx.translate(p.x, p.y);
+      sCtx.globalAlpha = p.alpha;
+      sCtx.fillStyle = isDark ? '#e6dce0' : '#1b161d';
+      sCtx.beginPath();
+      sCtx.moveTo(0, s * 0.1);
+      sCtx.quadraticCurveTo(-s * 0.35, -s * 0.35 + flap, -s * 0.65, -s * 0.05 + flap);
+      sCtx.quadraticCurveTo(-s * 0.35, s * 0.05, -s * 0.22, s * 0.22);
+      sCtx.lineTo(0, s * 0.14);
+      sCtx.lineTo(s * 0.22, s * 0.22);
+      sCtx.quadraticCurveTo(s * 0.35, s * 0.05, s * 0.65, -s * 0.05 + flap);
+      sCtx.quadraticCurveTo(s * 0.35, -s * 0.35 + flap, 0, s * 0.1);
+      sCtx.fill();
+      sCtx.restore();
+    }
+
     applySeason(null);
 
     function renderSeasonCanvas() {
@@ -1324,6 +1562,32 @@
           sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           sCtx.fillStyle = `rgba(255, 250, 252, ${p.alpha})`;
           sCtx.fill();
+        }
+      } else if (seasonId === 'horror') {
+        for (const p of particles) {
+          p.phase += 0.025;
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.phase) * 0.45;
+          if (p.y < -25) { p.y = ch + 25; p.x = Math.random() * cw; }
+          if (p.y > ch + 25) { p.y = -25; p.x = Math.random() * cw; }
+          if (p.x > cw + 25) p.x = -25;
+          if (p.x < -25) p.x = cw + 25;
+
+          if (p.kind === 'ember') {
+            const flicker = p.alpha * (0.55 + 0.45 * Math.sin(p.phase * 2.2));
+            sCtx.beginPath();
+            sCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            sCtx.fillStyle = isDark
+              ? `rgba(255, 59, 73, ${flicker})`
+              : `rgba(185, 16, 28, ${flicker * 0.8})`;
+            sCtx.fill();
+          } else if (p.kind === 'ghost') {
+            drawGhost(p, isDark);
+          } else if (p.kind === 'pumpkin') {
+            drawPumpkin(p);
+          } else if (p.kind === 'bat') {
+            drawBat(p, isDark);
+          }
         }
       } else if (seasonId === 'spring') {
         for (const p of particles) {
@@ -1387,7 +1651,6 @@
           sCtx.stroke();
         }
 
-        // Subtle splash ripples near bottom
         for (let i = rainRipples.length - 1; i >= 0; i--) {
           const rp = rainRipples[i];
           rp.r += 0.65;
@@ -1484,7 +1747,7 @@
 
       const rawX = initialPosX + dx;
       const rawY = initialPosY + dy;
-      const maxStretch = 190;
+      const maxStretch = cw < 640 ? 115 : 190;
       const dist = Math.hypot(rawX, rawY);
       const dampedScale = dist > maxStretch ? maxStretch + (dist - maxStretch) * 0.25 : dist;
       const angle = Math.atan2(rawY, rawX);
@@ -1520,8 +1783,9 @@
 
     function updateLanyardPaths(claspX, claspY) {
       const stageWidth = idStage.clientWidth || 440;
-      const anchorLeftX = stageWidth * 0.5 - 58;
-      const anchorRightX = stageWidth * 0.5 + 58;
+      const spread = Math.min(58, stageWidth * 0.16);
+      const anchorLeftX = stageWidth * 0.5 - spread;
+      const anchorRightX = stageWidth * 0.5 + spread;
       const anchorY = -20;
 
       const pullTension = Math.max(0, posY);
@@ -1580,8 +1844,9 @@
       badgeRig.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
 
       const stageWidth = idStage.clientWidth || 440;
+      const rigTopOffset = cw < 640 ? 149 : 162;
       const claspX = stageWidth * 0.5 + posX;
-      const claspY = 162 + posY;
+      const claspY = rigTopOffset + posY;
       updateLanyardPaths(claspX, claspY);
 
       requestAnimationFrame(animateBadge);
