@@ -1218,6 +1218,10 @@
     // =========================================================================
     function detectSeason(date = new Date()) {
       const m = date.getMonth() + 1;
+      const d = date.getDate();
+      if (m === 11 && (d === 4 || d === 5)) {
+        return { id: 'birthday', label: 'Birthday edition (Nov 4–5)' };
+      }
       if (m === 12) return { id: 'christmas', label: 'Christmas edition' };
       if (m === 11) return { id: 'horror', label: 'Ghost month edition' };
       if (m >= 1 && m <= 2) return { id: 'spring', label: 'Spring & bloom edition' };
@@ -1228,7 +1232,7 @@
     const seasonOptions = [
       null,
       { id: 'christmas', name: 'Christmas', label: 'Christmas edition' },
-      { id: 'birthday', name: 'Birthday', label: 'Birthday edition' },
+      { id: 'birthday', name: 'Birthday', label: 'Birthday edition (Nov 4–5)' },
       { id: 'horror', name: 'Ghost Month', label: 'Ghost month edition' },
       { id: 'spring', name: 'Spring', label: 'Spring & bloom edition' },
       { id: 'summer', name: 'Summer', label: 'Summer edition' },
@@ -1486,7 +1490,6 @@
             alpha: 0.35 + depth * 0.45
           });
         }
-        // Extra festive candy-cane & gold sparkle motes for Light Mode Christmas
         for (let i = 0; i < Math.floor(22 * countScale); i++) {
           particles.push({
             kind: i % 2 === 0 ? 'candy' : 'xmasSparkle',
@@ -1501,7 +1504,6 @@
           });
         }
       } else if (seasonId === 'birthday') {
-        // Floating birthday balloons & glowing celebration stars
         for (let i = 0; i < Math.floor(14 * countScale); i++) {
           particles.push({
             kind: 'balloon',
@@ -1595,7 +1597,6 @@
       sCtx.globalAlpha = p.alpha;
       sCtx.lineCap = 'round';
 
-      // White cane base
       sCtx.strokeStyle = '#fff9f9';
       sCtx.lineWidth = s * 0.26;
       sCtx.beginPath();
@@ -1604,7 +1605,6 @@
       sCtx.arc(s * 0.22, -s * 0.15, s * 0.22, Math.PI, 0, false);
       sCtx.stroke();
 
-      // Crimson stripes
       sCtx.strokeStyle = '#e11d2a';
       sCtx.lineWidth = s * 0.12;
       sCtx.setLineDash([3, 4]);
@@ -1622,7 +1622,6 @@
       sCtx.rotate(Math.sin(p.phase) * 0.12);
       sCtx.globalAlpha = p.alpha;
 
-      // String
       sCtx.strokeStyle = 'rgba(150, 145, 155, 0.55)';
       sCtx.lineWidth = 1;
       sCtx.beginPath();
@@ -1630,13 +1629,11 @@
       sCtx.quadraticCurveTo(4, p.r * 1.8, -2, p.r * 2.5);
       sCtx.stroke();
 
-      // Balloon body
       sCtx.fillStyle = p.color;
       sCtx.beginPath();
       sCtx.ellipse(0, 0, p.r * 0.88, p.r * 1.12, 0, 0, Math.PI * 2);
       sCtx.fill();
 
-      // Shine
       sCtx.fillStyle = 'rgba(255,255,255,0.35)';
       sCtx.beginPath();
       sCtx.ellipse(-p.r * 0.28, -p.r * 0.35, p.r * 0.18, p.r * 0.35, -0.35, 0, Math.PI * 2);
@@ -1886,7 +1883,6 @@
         }
       }
 
-      // Render active birthday surprise confetti bursts
       for (let i = confettiBursts.length - 1; i >= 0; i--) {
         const c = confettiBursts[i];
         c.vx *= c.drag;
