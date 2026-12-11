@@ -1206,7 +1206,7 @@
     <section class="section" id="contact"><div class="wrap"><div class="contact-panel reveal">
       <div><div class="eyebrow mono">04 / Get in touch</div><h2>Have a project or opportunity in mind?</h2><p>I'm open to connecting with teams, learning from experienced developers, and exploring entry-level opportunities in technology.</p>
         <div class="socials"><a href="https://github.com/jlguevarra" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/john-lloyd-guevarra-944306322/" target="_blank" rel="noopener">LinkedIn</a></div>
-      </div><a class="button" href="mailto:your.email@example.com">Say hello ↗</a>
+      </div><a class="button" href="mailto:johnlloydguevarra0405@gmail.com">Say hello ↗</a>
     </div></div></section>
   </main>
   <footer class="wrap"><span>© <span id="year"></span> John Lloyd Guevarra. All rights reserved.</span><span>Designed with intention · Built with code</span></footer>
@@ -1273,10 +1273,10 @@
     const themeToggle = document.getElementById('themeToggle');
     const themeLabel = document.getElementById('themeLabel');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const prefersDarkMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('portfolio-theme', theme);
       if (theme === 'dark') {
         themeLabel.textContent = 'Light Mode';
         if (metaTheme) metaTheme.setAttribute('content', '#0b0b0d');
@@ -1286,13 +1286,34 @@
       }
     }
 
-    const savedTheme = localStorage.getItem('portfolio-theme');
-    applyTheme(savedTheme || 'dark');
+    function getPreferredTheme() {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        return savedTheme;
+      }
+      return prefersDarkMedia.matches ? 'dark' : 'light';
+    }
+
+    applyTheme(getPreferredTheme());
 
     themeToggle.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
+      const next = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('portfolio-theme', next);
+      applyTheme(next);
     });
+
+    const handleSystemThemeChange = (event) => {
+      if (!localStorage.getItem('portfolio-theme')) {
+        applyTheme(event.matches ? 'dark' : 'light');
+      }
+    };
+
+    if (typeof prefersDarkMedia.addEventListener === 'function') {
+      prefersDarkMedia.addEventListener('change', handleSystemThemeChange);
+    } else if (typeof prefersDarkMedia.addListener === 'function') {
+      prefersDarkMedia.addListener(handleSystemThemeChange);
+    }
 
     // =========================================================================
     // 1. REALISTIC MULTI-SEQUENCE CHRISTMAS LIGHTS CONTROLLER
