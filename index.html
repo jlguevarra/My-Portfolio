@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0b0d">
   <meta name="description" content="Personal portfolio showcasing web and software development projects, skills, background, and contact details.">
-  <title>JLDG</title>
+  <title>John Lloyd — Developer Portfolio</title>
   <!-- Browser Tab Icon (uses your ID photo in assets/id-photo.jpg) -->
-  <link rel="icon" type="image/jpeg" href="assets/id-photoIcon.png">
+  <link rel="icon" type="image/jpeg" href="assets/id-photo.jpg">
   <link rel="apple-touch-icon" href="assets/id-photo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1068,9 +1068,9 @@
         <button class="control-pill" id="seasonToggle" type="button" title="Switch season to preview effects">
           <span id="seasonLabel">Season: Auto</span>
         </button>
-        <button class="control-pill" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+        <button class="control-pill" id="themeToggle" type="button" aria-label="Switch theme mode between Auto, Dark, and Light" title="Switch theme mode">
           <span class="theme-dot"></span>
-          <span id="themeLabel">Light Mode</span>
+          <span id="themeLabel">Theme: Auto</span>
         </button>
         <a class="pill-button" href="#contact">Let's talk ↗</a>
         <button class="menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -1083,7 +1083,7 @@
       <div>
         <div class="eyebrow mono" id="seasonEyebrow">Developer portfolio · Christmas edition</div>
         <h1>Turning ideas<br>into <span class="marker">digital</span><br><em>experiences.</em></h1>
-        <p class="lead">Hi, I'm <strong>John Lloyd D. Guevarra</strong> — an aspiring software and web developer who enjoys building practical, user-friendly digital products through thoughtful design and code.</p>
+        <p class="lead">Hi, I'm <strong>John Lloyd Guevarra</strong> — an aspiring software and web developer who enjoys building practical, user-friendly digital products through thoughtful design and code.</p>
         <div class="actions">
           <a class="button" href="#work">Explore my work ↘</a>
           <a class="button light" href="assets/resume.pdf" download>Download resume ↓</a>
@@ -1214,7 +1214,7 @@
 
   <script>
     // =========================================================================
-    // 0. SEASONAL SYSTEM & LIGHT/DARK THEME TOGGLE
+    // 0. SEASONAL SYSTEM & AUTOMATIC + MANUAL THEME CONTROLLER
     // =========================================================================
     function detectSeason(date = new Date()) {
       const m = date.getMonth() + 1;
@@ -1273,46 +1273,47 @@
     const themeToggle = document.getElementById('themeToggle');
     const themeLabel = document.getElementById('themeLabel');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    const prefersDarkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+    const mediaDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      if (theme === 'dark') {
-        themeLabel.textContent = 'Light Mode';
-        if (metaTheme) metaTheme.setAttribute('content', '#0b0b0d');
-      } else {
-        themeLabel.textContent = 'Dark Mode';
-        if (metaTheme) metaTheme.setAttribute('content', '#f6f4f4');
+    // Cycles: null (Auto: 6 AM–6 PM Light, 6 PM–6 AM Dark) -> 'dark' -> 'light'
+    const themeModes = [null, 'dark', 'light'];
+    let themeModeIdx = 0;
+
+    function resolveAutoTheme(date = new Date()) {
+      const hour = date.getHours();
+      return (hour >= 6 && hour < 18) ? 'light' : 'dark';
+    }
+
+    function applyThemeMode(mode) {
+      const resolved = mode || resolveAutoTheme();
+      document.documentElement.setAttribute('data-theme', resolved);
+      themeLabel.textContent = mode
+        ? `Theme: ${mode === 'dark' ? 'Dark' : 'Light'}`
+        : `Theme: Auto (${resolved === 'dark' ? 'Dark' : 'Light'})`;
+      if (metaTheme) {
+        metaTheme.setAttribute('content', resolved === 'dark' ? '#0b0b0d' : '#f6f4f4');
       }
     }
 
-    function getPreferredTheme() {
-      const savedTheme = localStorage.getItem('portfolio-theme');
-      if (savedTheme === 'dark' || savedTheme === 'light') {
-        return savedTheme;
-      }
-      return prefersDarkMedia.matches ? 'dark' : 'light';
-    }
-
-    applyTheme(getPreferredTheme());
+    applyThemeMode(themeModes[themeModeIdx]);
 
     themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('portfolio-theme', next);
-      applyTheme(next);
+      themeModeIdx = (themeModeIdx + 1) % themeModes.length;
+      applyThemeMode(themeModes[themeModeIdx]);
     });
 
-    const handleSystemThemeChange = (event) => {
-      if (!localStorage.getItem('portfolio-theme')) {
-        applyTheme(event.matches ? 'dark' : 'light');
+    setInterval(() => {
+      if (themeModes[themeModeIdx] === null) {
+        applyThemeMode(null);
       }
-    };
+    }, 60000);
 
-    if (typeof prefersDarkMedia.addEventListener === 'function') {
-      prefersDarkMedia.addEventListener('change', handleSystemThemeChange);
-    } else if (typeof prefersDarkMedia.addListener === 'function') {
-      prefersDarkMedia.addListener(handleSystemThemeChange);
+    if (mediaDark && mediaDark.addEventListener) {
+      mediaDark.addEventListener('change', () => {
+        if (themeModes[themeModeIdx] === null) {
+          applyThemeMode(null);
+        }
+      });
     }
 
     // =========================================================================
@@ -1805,7 +1806,7 @@
           p.y += p.vy;
           p.x += p.vx + Math.sin(p.phase) * 0.45;
           if (p.y < -25) { p.y = ch + 25; p.x = Math.random() * cw; }
-          if (p.y > ch + 25) { p.y = -25; p.x = Math.random() * cw; }
+          if (p.y > ch + 25) p.y = -25;
           if (p.x > cw + 25) p.x = -25;
           if (p.x < -25) p.x = cw + 25;
 
