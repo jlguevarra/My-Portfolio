@@ -784,6 +784,293 @@
       font: 0.62rem var(--mono);
     }
 
+
+    /* Project 1-by-1 Image Slideshow */
+    .visual {
+      min-height: 235px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 14px;
+    }
+    .visual.is-mobile-shots {
+      padding: 14px 18px;
+    }
+    .slide-stage {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+    }
+    .visual.is-mobile-shots .slide-stage {
+      width: min(150px, 52%);
+      height: 204px;
+      border-radius: 20px;
+    }
+    .work-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: translateX(18px) scale(0.98);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 0.8, 0.24, 1);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .work-slide.is-active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      z-index: 2;
+    }
+    .work-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .visual.is-mobile-shots .work-slide img {
+      object-fit: contain;
+      background: #0d0d10;
+    }
+    .slide-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      background: linear-gradient(145deg, var(--paper), var(--accent-tint));
+      color: var(--ink);
+    }
+    .slide-fallback strong {
+      font-size: 0.78rem;
+      letter-spacing: -0.02em;
+    }
+    .slide-fallback span {
+      font: 0.58rem var(--mono);
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .slide-dots {
+      position: absolute;
+      left: 16px;
+      bottom: 12px;
+      z-index: 4;
+      display: flex;
+      gap: 6px;
+    }
+    .slide-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    html[data-theme="light"] .slide-dot {
+      background: rgba(18, 18, 20, 0.28);
+    }
+    .slide-dot.is-active {
+      width: 18px;
+      background: var(--accent);
+    }
+
+    .visual-label {
+      position: absolute;
+      right: 14px;
+      bottom: 11px;
+      z-index: 4;
+      color: var(--muted);
+      font: 0.58rem var(--mono);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      border-radius: 999px;
+      opacity: 0.92;
+    }
+
+    .project-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .preview-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .preview-trigger:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .live-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: var(--accent-tint);
+      color: var(--accent-soft);
+      border: 1px solid rgba(225, 29, 42, 0.28);
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .live-link-btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Image Preview Modal / Lightbox */
+    .img-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(7, 7, 9, 0.82);
+      backdrop-filter: blur(10px);
+    }
+    .img-modal.is-open {
+      display: flex;
+    }
+    .img-modal-dialog {
+      width: min(860px, 100%);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .img-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .img-modal-title strong {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: -0.03em;
+    }
+    .img-modal-title span {
+      font: 0.64rem var(--mono);
+      color: var(--muted);
+    }
+    .img-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .img-modal-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .img-modal-stage {
+      position: relative;
+      min-height: min(56vh, 460px);
+      max-height: 65vh;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0d0d10;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-modal-stage img {
+      max-width: 100%;
+      max-height: 65vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .img-modal-fallback {
+      padding: 24px;
+      text-align: center;
+      color: #f4f1f2;
+    }
+    .img-modal-fallback strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .img-modal-fallback span {
+      font: 0.72rem var(--mono);
+      color: #a19da4;
+    }
+    .img-modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .img-modal-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .img-modal-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .img-modal-counter {
+      font: 0.68rem var(--mono);
+      color: var(--muted);
+    }
+
     .skills-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; }
     .skills-intro, .about-details { color: var(--muted); font-size: 0.91rem; line-height: 1.9; }
     .skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 27px; }
@@ -1191,13 +1478,76 @@
       </div>
     </section>
 
-    <section class="section" id="work"><div class="wrap">
-      <div class="section-head reveal"><div><div class="eyebrow mono">01 / Selected work</div><h2>Things I've<br>been building.</h2></div><p>A selection of academic and personal software projects. Each project is an opportunity to learn, solve a problem, and improve the user experience.</p></div>
-      <div class="projects">
-        <article class="project reveal"><div class="visual v1"><div class="window"><div class="dots"><i></i><i></i><i></i></div><div class="line short"></div><div class="line mid"></div><div class="blocks"><i></i><i></i><i></i></div></div><span class="visual-label">MOBILE APP / AI CONCEPT</span></div><div class="project-info"><div class="project-title"><h3>RepEat</h3><span class="arrow">↗</span></div><p>A fitness and meal-planning mobile app concept combining workout rep counting, pose detection, and personalized meal planning.</p><div class="tags"><span>Flutter</span><span>Dart</span><span>PHP</span><span>MySQL</span><span>ML Kit</span></div></div></article>
-        <article class="project reveal"><div class="visual v2"><div class="window"><div class="dots"><i></i><i></i><i></i></div><div class="line mid"></div><div class="line short"></div><div class="blocks"><i></i><i></i><i></i></div></div><span class="visual-label">WEB APP / MANAGEMENT</span></div><div class="project-info"><div class="project-title"><h3>Customer Relationship Management</h3><span class="arrow">↗</span></div><p>A role-based CRM web application for organizing customer records, managing users, and viewing dashboard summaries.</p><div class="tags"><span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>CRUD</span></div></div></article>
-        <article class="project reveal"><div class="visual v3"><div class="window"><div class="dots"><i></i><i></i><i></i></div><div class="line short"></div><div class="line mid"></div><div class="blocks"><i></i><i></i><i></i></div></div><span class="visual-label">ANDROID / BANKING CONCEPT</span></div><div class="project-info"><div class="project-title"><h3>Northland Banking App</h3><span class="arrow">↗</span></div><p>An Android banking application concept with account access, transaction workflows, profile features, and a PHP/MySQL backend.</p><div class="tags"><span>Java</span><span>Android Studio</span><span>PHP API</span><span>MySQL</span></div></div></article>
-        <article class="project reveal"><div class="visual v4"><div class="window"><div class="dots"><i></i><i></i><i></i></div><div class="line mid"></div><div class="line short"></div><div class="blocks"><i></i><i></i><i></i></div></div><span class="visual-label">EXPERIMENTS / LEARNING</span></div><div class="project-info"><div class="project-title"><h3>Web Development Experiments</h3><span class="arrow">↗</span></div><p>Small interface builds and coding exercises focused on responsive layouts, practical functionality, and cleaner front-end implementation.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive UI</span></div></div></article>
+   <section class="section" id="work"><div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="eyebrow mono">01 / Selected work</div><h2>Things I've<br>been building.</h2></div>
+        <p>Images cycle one by one automatically—click any project card or preview button to inspect full screenshots.</p>
+      </div>
+      <div class="projects" id="projectsGrid">
+        <article class="project reveal" data-project="repeat">
+          <div class="visual v1 is-mobile-shots" title="Click to preview RepEat screenshots">
+            <div class="slide-stage"></div>
+            <div class="slide-dots"></div>
+            <span class="visual-label">MOBILE APP / AI CONCEPT</span>
+          </div>
+          <div class="project-info">
+            <div class="project-title"><h3>RepEat App</h3></div>
+            <p>A fitness and meal-planning mobile app concept combining workout rep counting, pose detection, and personalized meal planning.</p>
+            <div class="tags"><span>Flutter</span><span>Dart</span><span>PHP</span><span>MySQL</span><span>ML Kit</span></div>
+            <div class="project-actions">
+              <button type="button" class="preview-trigger" data-open-preview="repeat">Preview images</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-project="crm">
+          <div class="visual v2" title="Click to preview CRM screenshots">
+            <div class="slide-stage"></div>
+            <div class="slide-dots"></div>
+            <span class="visual-label">WEB APP / MANAGEMENT</span>
+          </div>
+          <div class="project-info">
+            <div class="project-title"><h3>Customer Relationship Management</h3></div>
+            <p>A role-based CRM web application for organizing customer records, managing users, and viewing dashboard summaries.</p>
+            <div class="tags"><span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>CRUD</span></div>
+            <div class="project-actions">
+              <button type="button" class="preview-trigger" data-open-preview="crm">Preview images</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-project="northland">
+          <div class="visual v3 is-mobile-shots" title="Click to preview Northland Banking App screenshots">
+            <div class="slide-stage"></div>
+            <div class="slide-dots"></div>
+            <span class="visual-label">ANDROID / BANKING CONCEPT</span>
+          </div>
+          <div class="project-info">
+            <div class="project-title"><h3>Northland Banking App</h3></div>
+            <p>An Android banking application concept with account access, transaction workflows, profile features, and a PHP/MySQL backend.</p>
+            <div class="tags"><span>Java</span><span>Android Studio</span><span>PHP API</span><span>MySQL</span></div>
+            <div class="project-actions">
+              <button type="button" class="preview-trigger" data-open-preview="northland">Preview images</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-project="experiments">
+          <div class="visual v4" title="Click to preview Job Hunt Trackers">
+            <div class="slide-stage"></div>
+            <div class="slide-dots"></div>
+            <span class="visual-label">CAREER TOOL / TRACKER</span>
+          </div>
+          <div class="project-info">
+            <div class="project-title"><h3>Job Hunt Trackers</h3></div>
+            <p>A clean, responsive web tracker for organizing job applications, interview stages, and follow-ups in one place.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive UI</span></div>
+            <div class="project-actions">
+              <button type="button" class="preview-trigger" data-open-preview="experiments">Preview images</button>
+              <a class="live-link-btn" href="https://job-hunt-trackers.netlify.app/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div></section>
 
@@ -1252,6 +1602,23 @@
     </div></div></section>
   </main>
   <footer class="wrap"><span>© <span id="year"></span> John Lloyd D. Guevarra. All rights reserved.</span><span>Designed with intention · Built with code</span></footer>
+  <div class="img-modal" id="imgPreviewModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="img-modal-dialog">
+      <div class="img-modal-top">
+        <div class="img-modal-title">
+          <strong id="modalProjectTitle">Project Title</strong>
+          <span id="modalCaption">Screenshot</span>
+        </div>
+        <button type="button" class="img-modal-close" id="modalCloseBtn" aria-label="Close image preview">✕</button>
+      </div>
+      <div class="img-modal-stage" id="modalStage"></div>
+      <div class="img-modal-nav">
+        <button type="button" class="img-modal-btn" id="modalPrevBtn">← Prev</button>
+        <span class="img-modal-counter" id="modalCounter">1 / 1</span>
+        <button type="button" class="img-modal-btn" id="modalNextBtn">Next →</button>
+      </div>
+    </div>
+  </div>
   <a class="top" id="backTop" href="#home" aria-label="Back to top">↑</a>
 
   <script>
@@ -2197,6 +2564,250 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     const backTop = document.getElementById('backTop');
     window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 500), { passive: true });
+
+    // =========================================================================
+    // 5. PROJECT 1-BY-1 IMAGE SWAP + CLICK-TO-PREVIEW LIGHTBOX
+    // =========================================================================
+    const projectShowcases = {
+      repeat: {
+        title: 'RepEat',
+        interval: 2600,
+        images: [
+          { src: 'assets/works/RepEat/1.jpg', caption: 'Home & Meal Plan Screen' },
+          { src: 'assets/works/RepEat/2.jpg', caption: 'Login' },
+          { src: 'assets/works/RepEat/3.jpg', caption: 'Sign Up' },
+          { src: 'assets/works/RepEat/4.jpg', caption: 'Personal Info' },
+          { src: 'assets/works/RepEat/5.jpg', caption: 'Fitness Info' },
+          { src: 'assets/works/RepEat/6.jpg', caption: 'Injury Info' },
+          { src: 'assets/works/RepEat/7.jpg', caption: 'Injury Info' },
+          { src: 'assets/works/RepEat/8.jpg', caption: 'Diet & Allergies' },
+          { src: 'assets/works/RepEat/9.jpg', caption: 'Dashboard' },
+          { src: 'assets/works/RepEat/10.jpg', caption: 'Workout Plan' },
+          { src: 'assets/works/RepEat/11.jpg', caption: 'Workout Plan' },
+          { src: 'assets/works/RepEat/12.jpg', caption: 'Meal Plan' },
+          { src: 'assets/works/RepEat/13.jpg', caption: 'Meal Plan' },
+          { src: 'assets/works/RepEat/14.jpg', caption: 'Favorite Recipes' },
+          { src: 'assets/works/RepEat/15.jpg', caption: 'Ai Nutrition Assistant' },
+          { src: 'assets/works/RepEat/16.jpg', caption: 'Profile' },
+          { src: 'assets/works/RepEat/17.jpg', caption: 'Fitness Goals' },
+          { src: 'assets/works/RepEat/18.jpg', caption: 'Diet & Allergies' },
+          { src: 'assets/works/RepEat/10.jpg', caption: 'Physical Stats' },
+          { src: 'assets/works/RepEat/20.jpg', caption: 'Workout Plan' },
+        ]
+      },
+      crm: {
+        title: 'Customer Relationship Management',
+        interval: 2900,
+        images: [
+          { src: 'assets/works/CRM/1.png', caption: 'Login' },
+          { src: 'assets/works/CRM/2.png', caption: 'Sign Up' },
+          { src: 'assets/works/CRM/3.png', caption: 'Dashboard' },
+          { src: 'assets/works/CRM/4.png', caption: 'Customers Management' },
+          { src: 'assets/works/CRM/5.png', caption: 'User Management' },
+          { src: 'assets/works/CRM/6.png', caption: 'Reports' },
+          { src: 'assets/works/CRM/7.png', caption: 'Sales' },
+          { src: 'assets/works/CRM/8.png', caption: 'Settings' },
+          { src: 'assets/works/CRM/9.png', caption: 'Tasks Management' }
+        ]
+      },
+      northland: {
+        title: 'Northland Banking App',
+        interval: 2750,
+        images: [
+          { src: 'assets/works/Northland/1.jpg', caption: 'Northland Bank Screen' },
+          { src: 'assets/works/Northland/2.jpg', caption: 'Welcome Screen' },
+          { src: 'assets/works/Northland/3.jpg', caption: 'Login' },
+          { src: 'assets/works/Northland/signup.jpg', caption: 'Sign Up' },
+          { src: 'assets/works/Northland/4.jpg', caption: 'Home Screen' },
+          { src: 'assets/works/Northland/transaction.jpg', caption: 'Transactions' },
+          { src: 'assets/works/Northland/5.jpg', caption: 'Profile' },
+    
+          
+        ]
+      },
+      experiments: {
+        title: 'Job Hunt Trackers',
+        interval: 2500,
+        images: [
+          { src: 'assets/works/JobHuntTrackers/a.png', caption: 'Login' },
+          { src: 'assets/works/JobHuntTrackers/b.png', caption: 'Sign Up' },
+          { src: 'assets/works/JobHuntTrackers/c.png', caption: 'Forgot Password' },
+          { src: 'assets/works/JobHuntTrackers/d.png', caption: 'Add Job Application' },
+          { src: 'assets/works/JobHuntTrackers/e.png', caption: 'Wish List' },
+          { src: 'assets/works/JobHuntTrackers/f.png', caption: 'Wish List in Light Mode' },
+          { src: 'assets/works/JobHuntTrackers/g.png', caption: 'Offer/Hired' },
+          { src: 'assets/works/JobHuntTrackers/h.png', caption: 'Rejected' }
+        ]
+      }
+    };
+
+    const showcaseControllers = {};
+
+    Object.entries(projectShowcases).forEach(([key, config]) => {
+      const card = document.querySelector(`.project[data-project="${key}"]`);
+      if (!card) return;
+
+      const visual = card.querySelector('.visual');
+      const stage = card.querySelector('.slide-stage');
+      const dotsWrap = card.querySelector('.slide-dots');
+      const slides = [];
+      const dots = [];
+      let currentIdx = 0;
+      let timerId = null;
+
+      config.images.forEach((item, idx) => {
+        const slide = document.createElement('div');
+        slide.className = 'work-slide' + (idx === 0 ? ' is-active' : '');
+
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.caption;
+        img.loading = 'lazy';
+
+        const fallback = document.createElement('div');
+        fallback.className = 'slide-fallback';
+        fallback.style.display = 'none';
+        fallback.innerHTML = `<strong>${config.title}</strong><span>${item.src}</span>`;
+
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+          fallback.style.display = 'flex';
+        });
+
+        slide.appendChild(img);
+        slide.appendChild(fallback);
+        stage.appendChild(slide);
+        slides.push(slide);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'slide-dot' + (idx === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', `Show image ${idx + 1} of ${config.title}`);
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(idx);
+        });
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+
+      function goToSlide(nextIdx) {
+        slides[currentIdx].classList.remove('is-active');
+        dots[currentIdx].classList.remove('is-active');
+        currentIdx = (nextIdx + slides.length) % slides.length;
+        slides[currentIdx].classList.add('is-active');
+        dots[currentIdx].classList.add('is-active');
+      }
+
+      function startAutoSwap() {
+        stopAutoSwap();
+        if (slides.length > 1) {
+          timerId = setInterval(() => goToSlide(currentIdx + 1), config.interval);
+        }
+      }
+
+      function stopAutoSwap() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      card.addEventListener('mouseenter', stopAutoSwap);
+      card.addEventListener('mouseleave', startAutoSwap);
+      startAutoSwap();
+
+      showcaseControllers[key] = {
+        getIndex: () => currentIdx,
+        setIndex: (idx) => goToSlide(idx)
+      };
+
+      visual.addEventListener('click', () => openProjectPreview(key, currentIdx));
+      card.querySelector('[data-open-preview]')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openProjectPreview(key, currentIdx);
+      });
+    });
+
+    const imgPreviewModal = document.getElementById('imgPreviewModal');
+    const modalProjectTitle = document.getElementById('modalProjectTitle');
+    const modalCaption = document.getElementById('modalCaption');
+    const modalStage = document.getElementById('modalStage');
+    const modalCounter = document.getElementById('modalCounter');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalPrevBtn = document.getElementById('modalPrevBtn');
+    const modalNextBtn = document.getElementById('modalNextBtn');
+
+    let activeModalKey = null;
+    let activeModalIdx = 0;
+
+    function renderModalSlide() {
+      const proj = projectShowcases[activeModalKey];
+      if (!proj) return;
+      const item = proj.images[activeModalIdx];
+      modalProjectTitle.textContent = proj.title;
+      modalCaption.textContent = item.caption;
+      modalCounter.textContent = `${activeModalIdx + 1} / ${proj.images.length}`;
+
+      modalStage.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.caption;
+
+      const fallback = document.createElement('div');
+      fallback.className = 'img-modal-fallback';
+      fallback.style.display = 'none';
+      fallback.innerHTML = `<strong>${item.caption}</strong><span>Image file not found yet: ${item.src}</span>`;
+
+      img.addEventListener('error', () => {
+        img.style.display = 'none';
+        fallback.style.display = 'block';
+      });
+
+      modalStage.appendChild(img);
+      modalStage.appendChild(fallback);
+
+      if (showcaseControllers[activeModalKey]) {
+        showcaseControllers[activeModalKey].setIndex(activeModalIdx);
+      }
+    }
+
+    function openProjectPreview(key, startIdx = 0) {
+      if (!projectShowcases[key]) return;
+      activeModalKey = key;
+      activeModalIdx = startIdx;
+      renderModalSlide();
+      imgPreviewModal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectPreview() {
+      imgPreviewModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+      activeModalKey = null;
+    }
+
+    modalCloseBtn.addEventListener('click', closeProjectPreview);
+    imgPreviewModal.addEventListener('click', (e) => {
+      if (e.target === imgPreviewModal) closeProjectPreview();
+    });
+    modalPrevBtn.addEventListener('click', () => {
+      const len = projectShowcases[activeModalKey]?.images.length || 1;
+      activeModalIdx = (activeModalIdx - 1 + len) % len;
+      renderModalSlide();
+    });
+    modalNextBtn.addEventListener('click', () => {
+      const len = projectShowcases[activeModalKey]?.images.length || 1;
+      activeModalIdx = (activeModalIdx + 1) % len;
+      renderModalSlide();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!imgPreviewModal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeProjectPreview();
+      if (e.key === 'ArrowLeft') modalPrevBtn.click();
+      if (e.key === 'ArrowRight') modalNextBtn.click();
+    });
   </script>
 </body>
 </html>
