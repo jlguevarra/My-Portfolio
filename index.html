@@ -2773,6 +2773,7 @@
           { src: 'assets/works/RepEat/9.jpg', caption: 'Dashboard' },
           { src: 'assets/works/RepEat/10.jpg', caption: 'Workout Plan' },
           { src: 'assets/works/RepEat/11.jpg', caption: 'Workout Plan' },
+          { src: 'assets/works/RepEat/20.jpg', caption: 'Workout Plan' },
           { src: 'assets/works/RepEat/12.jpg', caption: 'Meal Plan' },
           { src: 'assets/works/RepEat/13.jpg', caption: 'Meal Plan' },
           { src: 'assets/works/RepEat/14.jpg', caption: 'Favorite Recipes' },
@@ -2780,7 +2781,7 @@
           { src: 'assets/works/RepEat/16.jpg', caption: 'Profile' },
           { src: 'assets/works/RepEat/17.jpg', caption: 'Fitness Goals' },
           { src: 'assets/works/RepEat/18.jpg', caption: 'Diet & Allergies' },
-          { src: 'assets/works/RepEat/20.jpg', caption: 'Workout Plan' }
+          { src: 'assets/works/RepEat/19.jpg', caption: 'Workout Plan' }
         ]
       },
       crm: {
@@ -2877,13 +2878,12 @@
         dots.push(dot);
       });
 
-      function goToSlide(nextIdx) {
+function goToSlide(nextIdx) {
         slides[currentIdx].classList.remove('is-active');
         dots[currentIdx].classList.remove('is-active');
         currentIdx = (nextIdx + slides.length) % slides.length;
         slides[currentIdx].classList.add('is-active');
         dots[currentIdx].classList.add('is-active');
-        dots[currentIdx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
 
       function startAutoSwap() {
@@ -2900,8 +2900,24 @@
         }
       }
 
+      let isUserScrolling = false;
+      let scrollResumeTimer = null;
+      window.addEventListener('scroll', () => {
+        isUserScrolling = true;
+        stopAutoSwap();
+        clearTimeout(scrollResumeTimer);
+        scrollResumeTimer = setTimeout(() => {
+          isUserScrolling = false;
+          if (!card.matches(':hover')) {
+            startAutoSwap();
+          }
+        }, 350);
+      }, { passive: true });
+
       card.addEventListener('mouseenter', stopAutoSwap);
-      card.addEventListener('mouseleave', startAutoSwap);
+      card.addEventListener('mouseleave', () => {
+        if (!isUserScrolling) startAutoSwap();
+      });
       startAutoSwap();
 
       showcaseControllers[key] = {
