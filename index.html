@@ -1314,6 +1314,18 @@
 
     /* Stack Hero & Adjust Grid */
     @media (max-width: 880px) {
+      .id-stage {
+        min-height: 515px;
+        margin-top: 8px;
+        overflow: visible;
+      }
+      .lanyard-canvas {
+        top: 0;
+        height: 520px;
+      }
+      .badge-rig {
+        margin-top: 96px;
+      }
       .links { display: none; }
       .links.open {
         display: flex;
@@ -2644,7 +2656,7 @@
       const spread = Math.min(58, stageWidth * 0.16);
       const anchorLeftX = stageWidth * 0.5 - spread;
       const anchorRightX = stageWidth * 0.5 + spread;
-      const anchorY = -20;
+      const anchorY = cw <= 880 ? 4 : -20;
 
       const pullTension = Math.max(0, posY);
       const sag = Math.max(10, 48 - pullTension * 0.25);
@@ -2702,7 +2714,7 @@
       badgeRig.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
 
       const stageWidth = idStage.clientWidth || 440;
-      const rigTopOffset = cw < 640 ? 149 : 162;
+      const rigTopOffset = cw < 640 ? 96 : (cw <= 880 ? 105 : 162);
       const claspX = stageWidth * 0.5 + posX;
       const claspY = rigTopOffset + posY;
       updateLanyardPaths(claspX, claspY);
