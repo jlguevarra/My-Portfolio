@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0b0d">
   <meta name="description" content="Personal portfolio showcasing web and software development projects, skills, background, and contact details.">
   <title>JLDG Portfolio</title>
-  <!-- Browser Tab Icon (uses your ID photo in assets/id-photo.jpg) -->
+  <!-- Browser Tab Icon -->
   <link rel="icon" type="image/jpeg" href="assets/id-photoIcon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +86,26 @@
       opacity: 0.24;
       background-image: radial-gradient(var(--dot-color) 0.7px, transparent 0.7px);
       background-size: 8px 8px;
+    }
+
+    /* Top Scroll Progress Indicator */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 40;
+      pointer-events: none;
+      background: transparent;
+    }
+    .scroll-progress i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      box-shadow: 0 0 10px var(--accent);
+      transition: width 0.08s linear;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -305,9 +325,26 @@
       font-size: 0.78rem;
       letter-spacing: 0;
       border: 1px solid rgba(230, 34, 47, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
+    .brand:hover b { transform: rotate(-6deg) scale(1.04); border-color: var(--accent); }
     .links { display: flex; gap: 24px; color: var(--muted); font-size: 0.85rem; }
+    .links a { position: relative; transition: color 0.2s ease; }
+    .links a:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
     .links a:hover { color: var(--accent-soft); }
+    .links a:hover:after { transform: scaleX(1); }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
@@ -361,24 +398,28 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 10px 24px rgba(217, 30, 42, 0.18);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .pill-button:hover, .button:hover {
       transform: translateY(-3px);
       background: #121214;
       border-color: #121214;
       color: #ffffff;
+      box-shadow: 0 14px 28px rgba(18, 18, 20, 0.22);
     }
     html[data-theme="dark"] .pill-button:hover,
     html[data-theme="dark"] .button:hover {
       background: #ffffff;
       border-color: #ffffff;
       color: #0b0b0d;
+      box-shadow: 0 14px 28px rgba(255, 255, 255, 0.16);
     }
     .button.light {
-      background: transparent;
+      background: var(--paper);
       color: var(--ink);
       border-color: var(--line);
+      box-shadow: none;
     }
     .button.light:hover {
       background: var(--accent);
@@ -439,6 +480,11 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 0 4px rgba(225, 29, 42, 0.22);
+      animation: statusPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes statusPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(225, 29, 42, 0.22); }
+      50% { box-shadow: 0 0 0 8px rgba(225, 29, 42, 0.06); }
     }
 
     /* 3D Lanyard & Interactive Badge Stage */
@@ -717,7 +763,7 @@
     .section { padding: 96px 0; border-top: 1px solid var(--line); }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 40px; }
     .section-head h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.07em; margin-top: 13px; }
-    .section-head p { max-width: 370px; color: var(--muted); font-size: 0.88rem; }
+    .section-head p { max-width: 390px; color: var(--muted); font-size: 0.88rem; }
 
     .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
     .project {
@@ -725,6 +771,8 @@
       border: 1px solid var(--line);
       border-radius: 24px;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .project:hover {
@@ -732,60 +780,6 @@
       box-shadow: var(--shadow);
       border-color: rgba(225, 29, 42, 0.45);
     }
-    .visual { min-height: 220px; display: grid; place-items: center; position: relative; overflow: hidden; }
-    .v1 { background: linear-gradient(135deg, rgba(225, 29, 42, 0.14), var(--paper)); }
-    .v2 { background: linear-gradient(135deg, rgba(18, 18, 20, 0.12), rgba(225, 29, 42, 0.08)); }
-    .v3 { background: linear-gradient(135deg, rgba(225, 29, 42, 0.18), rgba(18, 18, 20, 0.08)); }
-    .v4 { background: linear-gradient(135deg, rgba(255, 77, 90, 0.12), var(--paper)); }
-
-    .window {
-      width: 76%;
-      min-height: 160px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 14px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
-      transform: rotate(-3deg);
-    }
-    .dots { display: flex; gap: 5px; margin-bottom: 13px; }
-    .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); opacity: 0.5; }
-    .dots i:first-child { background: var(--accent); opacity: 1; }
-    .line { height: 7px; border-radius: 5px; background: var(--line); margin: 8px 0; }
-    .line.short { width: 43%; }
-    .line.mid { width: 68%; }
-    .blocks { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 7px; margin-top: 13px; }
-    .blocks i { height: 58px; border-radius: 7px; background: rgba(225, 29, 42, 0.14); border: 1px solid rgba(225, 29, 42, 0.18); }
-    .blocks i:nth-child(2) { background: rgba(255, 77, 90, 0.22); }
-    .blocks i:nth-child(3) { background: rgba(128, 128, 138, 0.15); }
-    .visual-label { position: absolute; right: 16px; bottom: 13px; color: var(--muted); font: 0.6rem var(--mono); }
-
-    .project-info { padding: 22px 24px 25px; }
-    .project-title { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
-    .project h3 { font-size: 1.22rem; line-height: 1.25; letter-spacing: -0.045em; }
-    .project p { margin: 10px 0 16px; color: var(--muted); font-size: 0.85rem; line-height: 1.75; }
-    .arrow {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: var(--accent-soft);
-    }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .tags span {
-      padding: 6px 10px;
-      border-radius: 30px;
-      background: var(--accent-tint);
-      color: var(--accent-soft);
-      border: 1px solid rgba(225, 29, 42, 0.2);
-      font: 0.62rem var(--mono);
-    }
-
-
-    /* Project 1-by-1 Image Slideshow */
     .visual {
       min-height: 235px;
       display: flex;
@@ -794,15 +788,20 @@
       position: relative;
       overflow: hidden;
       cursor: pointer;
-      padding: 14px;
+      padding: 16px 16px 38px;
     }
+    .v1 { background: linear-gradient(135deg, rgba(225, 29, 42, 0.14), var(--paper)); }
+    .v2 { background: linear-gradient(135deg, rgba(18, 18, 20, 0.12), rgba(225, 29, 42, 0.08)); }
+    .v3 { background: linear-gradient(135deg, rgba(225, 29, 42, 0.18), rgba(18, 18, 20, 0.08)); }
+    .v4 { background: linear-gradient(135deg, rgba(255, 77, 90, 0.12), var(--paper)); }
+
     .visual.is-mobile-shots {
-      padding: 14px 18px;
+      padding: 14px 18px 38px;
     }
     .slide-stage {
       position: relative;
       width: 100%;
-      height: 190px;
+      height: 184px;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--line);
@@ -810,8 +809,8 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
     }
     .visual.is-mobile-shots .slide-stage {
-      width: min(150px, 52%);
-      height: 204px;
+      width: min(148px, 50%);
+      height: 192px;
       border-radius: 20px;
     }
     .work-slide {
@@ -837,6 +836,10 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.45s ease;
+    }
+    .project:hover .work-slide.is-active img {
+      transform: scale(1.02);
     }
     .visual.is-mobile-shots .work-slide img {
       object-fit: contain;
@@ -865,17 +868,25 @@
       word-break: break-all;
     }
 
+    /* Fixed, clean, overflow-safe dot indicator strip */
     .slide-dots {
       position: absolute;
       left: 16px;
-      bottom: 12px;
+      right: 150px;
+      bottom: 11px;
       z-index: 4;
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
     }
+    .slide-dots::-webkit-scrollbar { display: none; }
     .slide-dot {
-      width: 7px;
-      height: 7px;
+      flex: 0 0 auto;
+      width: 6px;
+      height: 6px;
       border-radius: 999px;
       border: none;
       padding: 0;
@@ -885,34 +896,55 @@
       transition: width 0.25s ease, background-color 0.25s ease;
     }
     html[data-theme="light"] .slide-dot {
-      background: rgba(18, 18, 20, 0.28);
+      background: rgba(18, 18, 20, 0.26);
     }
     .slide-dot.is-active {
-      width: 18px;
+      width: 16px;
       background: var(--accent);
     }
 
     .visual-label {
       position: absolute;
       right: 14px;
-      bottom: 11px;
+      bottom: 10px;
       z-index: 4;
       color: var(--muted);
-      font: 0.58rem var(--mono);
+      font: 0.56rem var(--mono);
       background: var(--paper);
       border: 1px solid var(--line);
       padding: 3px 8px;
       border-radius: 999px;
-      opacity: 0.92;
+      opacity: 0.95;
+      pointer-events: none;
+    }
+
+    .project-info {
+      padding: 22px 24px 25px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .project-title { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .project h3 { font-size: 1.22rem; line-height: 1.25; letter-spacing: -0.045em; }
+    .project p { margin: 10px 0 16px; color: var(--muted); font-size: 0.85rem; line-height: 1.75; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tags span {
+      padding: 6px 10px;
+      border-radius: 30px;
+      background: var(--accent-tint);
+      color: var(--accent-soft);
+      border: 1px solid rgba(225, 29, 42, 0.2);
+      font: 0.62rem var(--mono);
     }
 
     .project-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: auto;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
     }
     .preview-trigger {
@@ -927,9 +959,10 @@
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
     .preview-trigger:hover {
+      transform: translateY(-1px);
       border-color: var(--accent);
       background: var(--accent);
       color: #ffffff;
@@ -953,7 +986,7 @@
       color: #ffffff;
     }
 
-    /* Image Preview Modal / Lightbox */
+    /* Image Preview Modal / Lightbox + Zoom & Fullscreen */
     .img-modal {
       position: fixed;
       inset: 0;
@@ -962,25 +995,47 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(7, 7, 9, 0.82);
+      background: rgba(7, 7, 9, 0.84);
       backdrop-filter: blur(10px);
     }
     .img-modal.is-open {
       display: flex;
     }
     .img-modal-dialog {
-      width: min(860px, 100%);
+      width: min(920px, 100%);
       background: var(--paper);
+      color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: 20px;
       box-shadow: var(--shadow);
       position: relative;
+      display: flex;
+      flex-direction: column;
     }
+    .img-modal-dialog.is-fullscreen {
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      border-radius: 0;
+      border: none;
+      padding: 20px 24px;
+    }
+    .img-modal-dialog.is-fullscreen .img-modal-stage {
+      flex: 1;
+      min-height: 0;
+      max-height: none;
+    }
+    .img-modal-dialog.is-fullscreen .img-modal-stage img {
+      max-height: 100%;
+    }
+
     .img-modal-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 14px;
     }
@@ -993,6 +1048,41 @@
       font: 0.64rem var(--mono);
       color: var(--muted);
     }
+    .img-modal-tools {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .img-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .img-tool-btn:hover,
+    .img-tool-btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .img-zoom-readout {
+      min-width: 48px;
+      text-align: center;
+      font: 0.68rem var(--mono);
+      color: var(--muted);
+    }
+
     .img-modal-close {
       width: 36px;
       height: 36px;
@@ -1004,12 +1094,14 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
     .img-modal-close:hover {
       background: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
     }
+
     .img-modal-stage {
       position: relative;
       min-height: min(56vh, 460px);
@@ -1021,6 +1113,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: zoom-in;
+      touch-action: none;
+    }
+    .img-modal-stage.is-dragging {
+      cursor: grabbing;
     }
     .img-modal-stage img {
       max-width: 100%;
@@ -1029,7 +1126,15 @@
       height: auto;
       object-fit: contain;
       display: block;
+      user-select: none;
+      -webkit-user-select: none;
+      transform-origin: center center;
+      transition: transform 0.16s ease-out;
     }
+    .img-modal-stage.no-anim img {
+      transition: none;
+    }
+
     .img-modal-fallback {
       padding: 24px;
       text-align: center;
@@ -1060,6 +1165,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
     .img-modal-btn:hover {
       border-color: var(--accent);
@@ -1084,6 +1190,12 @@
       background: var(--paper);
       color: var(--muted);
       font-size: 0.74rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .skill-list span:hover {
+      transform: translateY(-2px);
+      border-color: rgba(225, 29, 42, 0.45);
+      color: var(--ink);
     }
 
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: start; }
@@ -1171,7 +1283,7 @@
       text-transform: uppercase;
     }
 
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s, transform 0.7s; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: none; }
     .top {
       position: fixed;
@@ -1190,6 +1302,7 @@
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
+    .top:hover { transform: translateY(-3px); }
     .top.show { opacity: 1; pointer-events: auto; }
 
     /* Tablet & Smaller Laptop */
@@ -1270,9 +1383,8 @@
       .section-head { display: block; margin-bottom: 26px; }
       .section-head p { margin-top: 10px; font-size: 0.84rem; }
       .projects { grid-template-columns: 1fr; gap: 16px; }
-      .visual { min-height: 185px; }
-      .window { width: 82%; min-height: 140px; padding: 12px; }
-      .blocks i { height: 46px; }
+      .visual { min-height: 205px; }
+      .slide-dots { right: 126px; }
       .project-info { padding: 18px 19px 21px; }
       .project h3 { font-size: 1.12rem; }
       .project p { font-size: 0.82rem; margin: 8px 0 14px; }
@@ -1302,6 +1414,9 @@
   </style>
 </head>
 <body>
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
+
   <!-- Christmas Light Mode Festive Glow -->
   <div class="xmas-lightmode-glow" aria-hidden="true"></div>
 
@@ -1456,7 +1571,7 @@
               </div>
 
               <div class="id-name">John Lloyd D. Guevarra</div>
-              <div class="id-role">Web & Software Developer</div>
+              <div class="id-role">Web &amp; Software Developer</div>
               <div class="id-bottom">
                 <div><small>Based in</small><strong>Pampanga, Philippines</strong></div>
                 <div class="qr" aria-hidden="true"></div>
@@ -1468,20 +1583,20 @@
               <div class="back-heading">Profile / 0405</div>
               <h3>Curious mind.<br>Practical builder.</h3>
               <p>Interested in developing useful digital products, learning new technologies, and solving real-world problems through code.</p>
-              <div class="back-skills"><span>HTML & CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Flutter</span><span>Java</span></div>
+              <div class="back-skills"><span>HTML &amp; CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Flutter</span><span>Java</span></div>
               <div class="back-links"><a href="#work">VIEW PROJECTS ↗</a><a href="#contact">CONTACT ↗</a></div>
             </section>
           </div>
         </div>
 
-        <div class="id-hint">Pull & drag the ID · Click to flip</div>
+        <div class="id-hint">Pull &amp; drag the ID · Click to flip</div>
       </div>
     </section>
 
-   <section class="section" id="work"><div class="wrap">
+    <section class="section" id="work"><div class="wrap">
       <div class="section-head reveal">
         <div><div class="eyebrow mono">01 / Selected work</div><h2>Things I've<br>been building.</h2></div>
-        <p>Images cycle one by one automatically—click any project card or preview button to inspect full screenshots.</p>
+        <p>Images cycle one by one automatically—click any project card or preview button to inspect full screenshots with zoom and full-screen support.</p>
       </div>
       <div class="projects" id="projectsGrid">
         <article class="project reveal" data-project="repeat">
@@ -1556,9 +1671,9 @@
       <div class="skills-layout reveal"><p class="skills-intro">I enjoy understanding how a product works from the interface to the backend. I'm continuously improving my fundamentals and exploring better ways to build reliable, accessible applications.</p>
         <div class="skill-groups">
           <div class="skill-group"><h3>Frontend</h3><div class="skill-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span></div></div>
-          <div class="skill-group"><h3>Backend & data</h3><div class="skill-list"><span>PHP</span><span>MySQL</span><span>REST APIs</span></div></div>
+          <div class="skill-group"><h3>Backend &amp; data</h3><div class="skill-list"><span>PHP</span><span>MySQL</span><span>REST APIs</span></div></div>
           <div class="skill-group"><h3>Mobile development</h3><div class="skill-list"><span>Flutter</span><span>Dart</span><span>Java</span><span>Android Studio</span></div></div>
-          <div class="skill-group"><h3>Tools & workflow</h3><div class="skill-list"><span>GitHub</span><span>VS Code</span><span>Figma</span><span>XAMPP</span></div></div>
+          <div class="skill-group"><h3>Tools &amp; workflow</h3><div class="skill-list"><span>GitHub</span><span>VS Code</span><span>Figma</span><span>XAMPP</span></div></div>
         </div>
       </div>
     </div></section>
@@ -1569,7 +1684,7 @@
         <div><p class="about-details">I value continuous learning, practical experience, and creating things that are genuinely useful. My project experience has introduced me to application development, database design, API integration, and user-focused interfaces.</p>
           <div class="timeline">
             <div class="timeline-item"><time>EDUCATION</time><div><strong>Information Technology</strong><span>Holy Cross College, Graduated: 2026</span></div></div>
-            <div class="timeline-item"><time>PROJECTS</time><div><strong>Academic & personal development</strong><span>Mobile apps, web systems, and database-backed applications.</span></div></div>
+            <div class="timeline-item"><time>PROJECTS</time><div><strong>Academic &amp; personal development</strong><span>Mobile apps, web systems, and database-backed applications.</span></div></div>
             <div class="timeline-item"><time>NEXT STEP</time><div><strong>Growing as a developer</strong><span>Seeking opportunities to contribute, collaborate, and gain professional experience.</span></div></div>
           </div>
         </div>
@@ -1601,17 +1716,29 @@
       </div><a class="button" href="mailto:johnlloydguevarra0405@gmail.com">Say hello ↗</a>
     </div></div></section>
   </main>
-  <footer class="wrap"><span>© <span id="year"></span> John Lloyd D. Guevarra. All rights reserved.</span><span>Designed with intention · Built with code</span></footer>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> John Lloyd D. Guevarra. All rights reserved.</span>
+    <span>Designed with intention · Built with code</span>
+  </footer>
+
   <div class="img-modal" id="imgPreviewModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
-    <div class="img-modal-dialog">
+    <div class="img-modal-dialog" id="imgModalDialog">
       <div class="img-modal-top">
         <div class="img-modal-title">
           <strong id="modalProjectTitle">Project Title</strong>
           <span id="modalCaption">Screenshot</span>
         </div>
-        <button type="button" class="img-modal-close" id="modalCloseBtn" aria-label="Close image preview">✕</button>
+        <div class="img-modal-tools">
+          <button type="button" class="img-tool-btn" id="zoomOutBtn" title="Zoom out (-)" aria-label="Zoom out">−</button>
+          <span class="img-zoom-readout" id="zoomReadout">100%</span>
+          <button type="button" class="img-tool-btn" id="zoomInBtn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+          <button type="button" class="img-tool-btn" id="zoomResetBtn" title="Reset zoom (0)">Reset</button>
+          <button type="button" class="img-tool-btn" id="fullscreenBtn" title="Toggle full screen (F)">⛶ Full Screen</button>
+          <button type="button" class="img-modal-close" id="modalCloseBtn" aria-label="Close image preview">✕</button>
+        </div>
       </div>
-      <div class="img-modal-stage" id="modalStage"></div>
+      <div class="img-modal-stage" id="modalStage" title="Scroll to zoom, drag when zoomed in, or double-click to toggle zoom"></div>
       <div class="img-modal-nav">
         <button type="button" class="img-modal-btn" id="modalPrevBtn">← Prev</button>
         <span class="img-modal-counter" id="modalCounter">1 / 1</span>
@@ -1619,11 +1746,12 @@
       </div>
     </div>
   </div>
+
   <a class="top" id="backTop" href="#home" aria-label="Back to top">↑</a>
 
   <script>
     // =========================================================================
-    // 0. SEASONAL SYSTEM & AUTOMATIC + MANUAL THEME CONTROLLER
+    // 0. SEASONAL SYSTEM & EXACT BOUNDARY AUTO-REFRESH (6 AM, 6 PM, 12 AM)
     // =========================================================================
     function detectSeason(date = new Date()) {
       const m = date.getMonth() + 1;
@@ -1657,8 +1785,9 @@
       return document.documentElement.getAttribute('data-season') || 'christmas';
     }
 
-    function applySeason(option) {
+    function applySeason(option, { burst = false } = {}) {
       const active = option || detectSeason();
+      const prevSeason = document.documentElement.getAttribute('data-season');
       document.documentElement.setAttribute('data-season', active.id);
       if (seasonEyebrow) {
         seasonEyebrow.textContent = active.id === 'birthday'
@@ -1668,15 +1797,19 @@
       if (seasonLabel) {
         seasonLabel.textContent = option ? `Season: ${option.name}` : 'Season: Auto';
       }
-      resetSeasonParticles(active.id);
-      if (active.id === 'birthday') {
+      if (typeof resetSeasonParticles === 'function') {
+        resetSeasonParticles(active.id);
+      }
+      if (burst && active.id === 'birthday' && typeof spawnBirthdayBurst === 'function') {
         spawnBirthdayBurst(cw * 0.5, ch * 0.35, 70);
       }
+      return prevSeason !== active.id;
     }
 
     seasonToggle.addEventListener('click', () => {
       seasonOptionIdx = (seasonOptionIdx + 1) % seasonOptions.length;
-      applySeason(seasonOptions[seasonOptionIdx]);
+      const selected = seasonOptions[seasonOptionIdx];
+      applySeason(selected, { burst: Boolean(selected && selected.id === 'birthday') });
     });
 
     const themeToggle = document.getElementById('themeToggle');
@@ -1695,6 +1828,7 @@
 
     function applyThemeMode(mode) {
       const resolved = mode || resolveAutoTheme();
+      const prevTheme = document.documentElement.getAttribute('data-theme');
       document.documentElement.setAttribute('data-theme', resolved);
       themeLabel.textContent = mode
         ? `Theme: ${mode === 'dark' ? 'Dark' : 'Light'}`
@@ -1702,20 +1836,13 @@
       if (metaTheme) {
         metaTheme.setAttribute('content', resolved === 'dark' ? '#0b0b0d' : '#f6f4f4');
       }
+      return prevTheme !== resolved;
     }
-
-    applyThemeMode(themeModes[themeModeIdx]);
 
     themeToggle.addEventListener('click', () => {
       themeModeIdx = (themeModeIdx + 1) % themeModes.length;
       applyThemeMode(themeModes[themeModeIdx]);
     });
-
-    setInterval(() => {
-      if (themeModes[themeModeIdx] === null) {
-        applyThemeMode(null);
-      }
-    }, 60000);
 
     if (mediaDark && mediaDark.addEventListener) {
       mediaDark.addEventListener('change', () => {
@@ -1724,6 +1851,57 @@
         }
       });
     }
+
+    // Precision boundary scheduler for 00:00 (12 AM), 06:00 (6 AM), and 18:00 (6 PM)
+    function msUntilNextBoundary(now = new Date()) {
+      const boundaries = [0, 6, 18];
+      const candidates = [];
+
+      for (const h of boundaries) {
+        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, 0, 0, 60);
+        if (target <= now) {
+          target.setDate(target.getDate() + 1);
+        }
+        candidates.push(target.getTime() - now.getTime());
+      }
+
+      return Math.min(...candidates);
+    }
+
+    let boundaryTimerId = null;
+
+    function syncAutoSchedule() {
+      let changed = false;
+      if (themeModes[themeModeIdx] === null) {
+        if (applyThemeMode(null)) changed = true;
+      }
+      if (seasonOptions[seasonOptionIdx] === null) {
+        if (applySeason(null)) changed = true;
+      }
+      return changed;
+    }
+
+    function scheduleBoundaryRefresh() {
+      if (boundaryTimerId) {
+        window.clearTimeout(boundaryTimerId);
+      }
+      const delay = msUntilNextBoundary(new Date());
+      boundaryTimerId = window.setTimeout(() => {
+        syncAutoSchedule();
+        scheduleBoundaryRefresh();
+      }, delay);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        syncAutoSchedule();
+        scheduleBoundaryRefresh();
+      }
+    });
+    window.addEventListener('focus', () => {
+      syncAutoSchedule();
+      scheduleBoundaryRefresh();
+    });
 
     // =========================================================================
     // 1. REALISTIC MULTI-SEQUENCE CHRISTMAS LIGHTS CONTROLLER
@@ -2164,7 +2342,10 @@
       sCtx.restore();
     }
 
-    applySeason(null);
+    // Initial boot sync for theme, season, and exact boundary schedule
+    applyThemeMode(themeModes[themeModeIdx]);
+    applySeason(seasonOptions[seasonOptionIdx]);
+    scheduleBoundaryRefresh();
 
     function renderSeasonCanvas() {
       const seasonId = getActiveSeasonId();
@@ -2531,7 +2712,7 @@
     requestAnimationFrame(animateBadge);
 
     // =========================================================================
-    // 4. NAVIGATION, SCROLL REVEAL & FOOTER
+    // 4. NAVIGATION, SCROLL PROGRESS, REVEAL & FOOTER
     // =========================================================================
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
@@ -2563,10 +2744,18 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
     const backTop = document.getElementById('backTop');
-    window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 500), { passive: true });
+    const scrollProgressBar = document.getElementById('scrollProgressBar');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      if (scrollProgressBar) scrollProgressBar.style.width = pct.toFixed(2) + '%';
+      backTop.classList.toggle('show', scrollTop > 500);
+    }, { passive: true });
 
     // =========================================================================
-    // 5. PROJECT 1-BY-1 IMAGE SWAP + CLICK-TO-PREVIEW LIGHTBOX
+    // 5. PROJECT 1-BY-1 IMAGE SWAP + ZOOM & FULL-SCREEN LIGHTBOX
     // =========================================================================
     const projectShowcases = {
       repeat: {
@@ -2587,12 +2776,11 @@
           { src: 'assets/works/RepEat/12.jpg', caption: 'Meal Plan' },
           { src: 'assets/works/RepEat/13.jpg', caption: 'Meal Plan' },
           { src: 'assets/works/RepEat/14.jpg', caption: 'Favorite Recipes' },
-          { src: 'assets/works/RepEat/15.jpg', caption: 'Ai Nutrition Assistant' },
+          { src: 'assets/works/RepEat/15.jpg', caption: 'AI Nutrition Assistant' },
           { src: 'assets/works/RepEat/16.jpg', caption: 'Profile' },
           { src: 'assets/works/RepEat/17.jpg', caption: 'Fitness Goals' },
           { src: 'assets/works/RepEat/18.jpg', caption: 'Diet & Allergies' },
-          { src: 'assets/works/RepEat/10.jpg', caption: 'Physical Stats' },
-          { src: 'assets/works/RepEat/20.jpg', caption: 'Workout Plan' },
+          { src: 'assets/works/RepEat/20.jpg', caption: 'Workout Plan' }
         ]
       },
       crm: {
@@ -2620,9 +2808,7 @@
           { src: 'assets/works/Northland/signup.jpg', caption: 'Sign Up' },
           { src: 'assets/works/Northland/4.jpg', caption: 'Home Screen' },
           { src: 'assets/works/Northland/transaction.jpg', caption: 'Transactions' },
-          { src: 'assets/works/Northland/5.jpg', caption: 'Profile' },
-    
-          
+          { src: 'assets/works/Northland/5.jpg', caption: 'Profile' }
         ]
       },
       experiments: {
@@ -2682,7 +2868,7 @@
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'slide-dot' + (idx === 0 ? ' is-active' : '');
-        dot.setAttribute('aria-label', `Show image ${idx + 1} of ${config.title}`);
+        dot.setAttribute('aria-label', `Show image ${idx + 1} of ${config.images.length} for ${config.title}`);
         dot.addEventListener('click', (e) => {
           e.stopPropagation();
           goToSlide(idx);
@@ -2697,6 +2883,7 @@
         currentIdx = (nextIdx + slides.length) % slides.length;
         slides[currentIdx].classList.add('is-active');
         dots[currentIdx].classList.add('is-active');
+        dots[currentIdx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
 
       function startAutoSwap() {
@@ -2730,6 +2917,7 @@
     });
 
     const imgPreviewModal = document.getElementById('imgPreviewModal');
+    const imgModalDialog = document.getElementById('imgModalDialog');
     const modalProjectTitle = document.getElementById('modalProjectTitle');
     const modalCaption = document.getElementById('modalCaption');
     const modalStage = document.getElementById('modalStage');
@@ -2737,9 +2925,98 @@
     const modalCloseBtn = document.getElementById('modalCloseBtn');
     const modalPrevBtn = document.getElementById('modalPrevBtn');
     const modalNextBtn = document.getElementById('modalNextBtn');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+    const zoomReadout = document.getElementById('zoomReadout');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
 
     let activeModalKey = null;
     let activeModalIdx = 0;
+    let zoomScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isPanning = false;
+    let panStartX = 0;
+    let panStartY = 0;
+    let modalImgEl = null;
+
+    const MIN_ZOOM = 0.5;
+    const MAX_ZOOM = 4;
+    const ZOOM_STEP = 0.25;
+
+    function clampPan() {
+      const stageRect = modalStage.getBoundingClientRect();
+      const maxX = Math.max(0, (stageRect.width * (zoomScale - 1)) / 2 + 80);
+      const maxY = Math.max(0, (stageRect.height * (zoomScale - 1)) / 2 + 80);
+      panX = Math.max(-maxX, Math.min(maxX, panX));
+      panY = Math.max(-maxY, Math.min(maxY, panY));
+    }
+
+    function applyTransform({ animate = true } = {}) {
+      if (zoomScale <= 1) {
+        panX = 0;
+        panY = 0;
+      } else {
+        clampPan();
+      }
+      modalStage.classList.toggle('no-anim', !animate);
+      modalStage.style.cursor = isPanning ? 'grabbing' : (zoomScale > 1 ? 'grab' : 'zoom-in');
+      if (modalImgEl) {
+        modalImgEl.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoomScale.toFixed(2)})`;
+      }
+      if (zoomReadout) {
+        zoomReadout.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+    }
+
+    function setZoom(nextScale, animate = true) {
+      zoomScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(nextScale.toFixed(2))));
+      applyTransform({ animate });
+    }
+
+    function resetZoom(animate = true) {
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform({ animate });
+    }
+
+    function isModalFullscreen() {
+      return Boolean(document.fullscreenElement) || imgModalDialog.classList.contains('is-fullscreen');
+    }
+
+    function syncFullscreenButton() {
+      const active = isModalFullscreen();
+      fullscreenBtn.classList.toggle('is-active', active);
+      fullscreenBtn.textContent = active ? '⤢ Exit Full Screen' : '⛶ Full Screen';
+    }
+
+    async function toggleModalFullscreen() {
+      try {
+        if (!document.fullscreenElement && imgModalDialog.requestFullscreen) {
+          await imgModalDialog.requestFullscreen();
+          imgModalDialog.classList.add('is-fullscreen');
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+          imgModalDialog.classList.remove('is-fullscreen');
+        } else {
+          imgModalDialog.classList.toggle('is-fullscreen');
+        }
+      } catch {
+        imgModalDialog.classList.toggle('is-fullscreen');
+      }
+      syncFullscreenButton();
+      applyTransform({ animate: false });
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        imgModalDialog.classList.remove('is-fullscreen');
+      }
+      syncFullscreenButton();
+      applyTransform({ animate: false });
+    });
 
     function renderModalSlide() {
       const proj = projectShowcases[activeModalKey];
@@ -2750,22 +3027,23 @@
       modalCounter.textContent = `${activeModalIdx + 1} / ${proj.images.length}`;
 
       modalStage.innerHTML = '';
-      const img = document.createElement('img');
-      img.src = item.src;
-      img.alt = item.caption;
+      modalImgEl = document.createElement('img');
+      modalImgEl.src = item.src;
+      modalImgEl.alt = item.caption;
 
       const fallback = document.createElement('div');
       fallback.className = 'img-modal-fallback';
       fallback.style.display = 'none';
       fallback.innerHTML = `<strong>${item.caption}</strong><span>Image file not found yet: ${item.src}</span>`;
 
-      img.addEventListener('error', () => {
-        img.style.display = 'none';
+      modalImgEl.addEventListener('error', () => {
+        modalImgEl.style.display = 'none';
         fallback.style.display = 'block';
       });
 
-      modalStage.appendChild(img);
+      modalStage.appendChild(modalImgEl);
       modalStage.appendChild(fallback);
+      resetZoom(false);
 
       if (showcaseControllers[activeModalKey]) {
         showcaseControllers[activeModalKey].setIndex(activeModalIdx);
@@ -2781,11 +3059,62 @@
       document.body.style.overflow = 'hidden';
     }
 
-    function closeProjectPreview() {
+    async function closeProjectPreview() {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try { await document.exitFullscreen(); } catch {}
+      }
+      imgModalDialog.classList.remove('is-fullscreen');
+      syncFullscreenButton();
       imgPreviewModal.classList.remove('is-open');
       document.body.style.overflow = '';
       activeModalKey = null;
+      resetZoom(false);
     }
+
+    zoomInBtn.addEventListener('click', () => setZoom(zoomScale + ZOOM_STEP, true));
+    zoomOutBtn.addEventListener('click', () => setZoom(zoomScale - ZOOM_STEP, true));
+    zoomResetBtn.addEventListener('click', () => resetZoom(true));
+    fullscreenBtn.addEventListener('click', toggleModalFullscreen);
+
+    modalStage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
+      setZoom(zoomScale + delta, true);
+    }, { passive: false });
+
+    modalStage.addEventListener('dblclick', () => {
+      if (zoomScale > 1.05) {
+        resetZoom(true);
+      } else {
+        setZoom(2, true);
+      }
+    });
+
+    modalStage.addEventListener('pointerdown', (e) => {
+      if (zoomScale <= 1) return;
+      isPanning = true;
+      panStartX = e.clientX - panX;
+      panStartY = e.clientY - panY;
+      modalStage.classList.add('is-dragging');
+      modalStage.setPointerCapture(e.pointerId);
+      applyTransform({ animate: false });
+    });
+
+    modalStage.addEventListener('pointermove', (e) => {
+      if (!isPanning) return;
+      panX = e.clientX - panStartX;
+      panY = e.clientY - panStartY;
+      applyTransform({ animate: false });
+    });
+
+    const stopPanning = () => {
+      if (!isPanning) return;
+      isPanning = false;
+      modalStage.classList.remove('is-dragging');
+      applyTransform({ animate: true });
+    };
+    modalStage.addEventListener('pointerup', stopPanning);
+    modalStage.addEventListener('pointercancel', stopPanning);
 
     modalCloseBtn.addEventListener('click', closeProjectPreview);
     imgPreviewModal.addEventListener('click', (e) => {
@@ -2804,9 +3133,30 @@
 
     document.addEventListener('keydown', (e) => {
       if (!imgPreviewModal.classList.contains('is-open')) return;
-      if (e.key === 'Escape') closeProjectPreview();
-      if (e.key === 'ArrowLeft') modalPrevBtn.click();
-      if (e.key === 'ArrowRight') modalNextBtn.click();
+      if (e.key === 'Escape') {
+        if (imgModalDialog.classList.contains('is-fullscreen') && !document.fullscreenElement) {
+          imgModalDialog.classList.remove('is-fullscreen');
+          syncFullscreenButton();
+        } else {
+          closeProjectPreview();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        modalPrevBtn.click();
+      } else if (e.key === 'ArrowRight') {
+        modalNextBtn.click();
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        zoomInBtn.click();
+      } else if (e.key === '-') {
+        e.preventDefault();
+        zoomOutBtn.click();
+      } else if (e.key === '0') {
+        e.preventDefault();
+        zoomResetBtn.click();
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleModalFullscreen();
+      }
     });
   </script>
 </body>
