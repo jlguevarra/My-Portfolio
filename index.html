@@ -2921,14 +2921,22 @@
       if (siteHeader) siteHeader.classList.toggle('is-scrolled', scrollTop > 16);
       if (backTop) backTop.classList.toggle('show', scrollTop > 500);
 
-      // Highlight active navigation section while scrolling
-      const probeY = scrollTop + (siteHeader ? siteHeader.offsetHeight + 80 : 140);
+      // Highlight active navigation section while scrolling (including bottom #contact section)
+      const headerOffset = siteHeader ? siteHeader.offsetHeight : 76;
+      const probeY = scrollTop + headerOffset + 80;
+      const atPageBottom = (window.innerHeight + Math.ceil(scrollTop)) >= (document.documentElement.scrollHeight - 8);
+
       let currentSectionId = '';
-      for (const sec of trackedSections) {
-        if (probeY >= sec.offsetTop) {
-          currentSectionId = sec.id;
+      if (atPageBottom && trackedSections.length > 0) {
+        currentSectionId = trackedSections[trackedSections.length - 1].id;
+      } else {
+        for (const sec of trackedSections) {
+          if (probeY >= sec.offsetTop) {
+            currentSectionId = sec.id;
+          }
         }
       }
+
       navAnchors.forEach(a => {
         a.classList.toggle('is-active', a.getAttribute('href') === '#' + currentSectionId);
       });
