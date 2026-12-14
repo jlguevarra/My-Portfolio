@@ -583,6 +583,11 @@
       touch-action: none;
     }
     .badge-rig:active { cursor: grabbing; }
+    .badge-rig:has(.back-links a:hover),
+    .badge-rig.is-hovering-link,
+    .badge-rig.is-hovering-link:active {
+      cursor: pointer !important;
+    }
 
     /* Articulated Hook/Clasp Assembly */
     .lanyard-clasp {
@@ -716,7 +721,7 @@
     .id-card.is-flipped .id-back .back-links,
     .id-card.is-flipped .id-back .back-links a {
       pointer-events: auto;
-      cursor: pointer;
+      cursor: pointer !important;
       -webkit-tap-highlight-color: rgba(255, 82, 94, 0.25);
     }
 
@@ -833,11 +838,12 @@
       color: var(--accent-soft);
     }
 
-    .back-links a {
+    .back-links a,
+    .back-links a * {
       position: relative;
       z-index: 25;
       pointer-events: auto;
-      cursor: pointer;
+      cursor: pointer !important;
     }
 
     .id-hint {
@@ -2678,6 +2684,9 @@
     function flipCard(pointerOffsetX = 0) {
       isFlipped = !isFlipped;
       idCard.classList.toggle('is-flipped', isFlipped);
+      if (!isFlipped) {
+        badgeRig.classList.remove('is-hovering-link');
+      }
       flipDir = pointerOffsetX < -10 ? -1 : 1;
       flipTarget += 180 * flipDir;
       idCard.setAttribute('aria-pressed', String(isFlipped));
@@ -2728,6 +2737,12 @@
     }
 
     document.querySelectorAll('.back-links a').forEach((link) => {
+      link.addEventListener('pointerenter', () => {
+        badgeRig.classList.add('is-hovering-link');
+      });
+      link.addEventListener('pointerleave', () => {
+        badgeRig.classList.remove('is-hovering-link');
+      });
       link.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -2772,6 +2787,12 @@
     });
 
     window.addEventListener('pointermove', (e) => {
+      const hoveringBackLink = Boolean(
+        (e.target && e.target.closest && e.target.closest('.back-links a')) ||
+        hitTestBackLink(e.clientX, e.clientY)
+      );
+      badgeRig.classList.toggle('is-hovering-link', hoveringBackLink);
+
       const rect = badgeRig.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
