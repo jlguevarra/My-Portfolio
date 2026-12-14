@@ -28,6 +28,8 @@
       --photo-bg: #f7f6f8;
       --dot-color: #b7aeb4;
       --header-bg: rgba(246, 244, 244, 0.88);
+      --header-scrolled-bg: rgba(246, 244, 244, 0.96);
+      --header-h: 76px;
       --mono: "DM Mono", monospace;
       --sans: "Manrope", sans-serif;
       --shadow: 0 24px 70px rgba(18, 12, 14, 0.12);
@@ -48,6 +50,7 @@
       --photo-bg: #f4f3f6;
       --dot-color: #3a353c;
       --header-bg: rgba(11, 11, 13, 0.88);
+      --header-scrolled-bg: rgba(11, 11, 13, 0.96);
       --shadow: 0 28px 75px rgba(0, 0, 0, 0.55);
     }
 
@@ -69,7 +72,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 76px;
+      scroll-padding-top: calc(var(--header-h) + 10px);
       overflow-x: hidden;
       width: 100%;
       max-width: 100%;
@@ -84,8 +87,9 @@
       width: 100%;
       max-width: 100%;
       position: relative;
+      padding-top: var(--header-h);
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background-color 0.35s ease, color 0.35s ease, padding-top 0.25s ease;
     }
     main, header, section, footer {
       max-width: 100%;
@@ -108,7 +112,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      z-index: 40;
+      z-index: 45;
       pointer-events: none;
       background: transparent;
     }
@@ -223,14 +227,14 @@
     }
     .web-corner-left {
       position: fixed;
-      top: 72px;
+      top: var(--header-h);
       left: 0;
       width: 170px;
       height: 170px;
     }
     .web-corner-right {
       position: fixed;
-      top: 72px;
+      top: var(--header-h);
       right: 0;
       width: 150px;
       height: 150px;
@@ -238,7 +242,7 @@
     }
     .spider-drop {
       position: fixed;
-      top: 74px;
+      top: var(--header-h);
       right: 16%;
       width: 34px;
       height: 118px;
@@ -263,7 +267,7 @@
     /* Realistic Christmas Lights Bar (Active in Dark Mode + Christmas) */
     .christmas-lights-bar {
       position: fixed;
-      top: 74px;
+      top: var(--header-h);
       left: 0;
       right: 0;
       height: 62px;
@@ -271,7 +275,7 @@
       pointer-events: none;
       opacity: 0;
       transform: translateY(-10px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease, top 0.25s ease;
     }
     html[data-theme="dark"][data-season="christmas"] .christmas-lights-bar {
       opacity: 1;
@@ -314,18 +318,36 @@
       opacity: 1;
     }
 
-    /* Header */
+    /* 1. Fixed, Scroll-Responsive Header Across Every Device */
     .header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 30;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 40;
       background: var(--header-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
       border-bottom: 1px solid var(--line);
-      transition: background-color 0.35s ease, border-color 0.35s ease;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .header.is-scrolled {
+      background: var(--header-scrolled-bg);
+      border-bottom-color: rgba(225, 29, 42, 0.24);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+    .nav {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: min-height 0.25s ease;
+    }
+    .header.is-scrolled .nav {
+      min-height: calc(var(--header-h) - 8px);
+    }
     .brand { font-weight: 800; font-size: 1.18rem; letter-spacing: -0.07em; display: inline-flex; align-items: center; flex-shrink: 0; }
     .brand b {
       display: inline-grid;
@@ -357,10 +379,12 @@
       transform-origin: left;
       transition: transform 0.22s ease;
     }
-    .links a:hover { color: var(--accent-soft); }
-    .links a:hover:after { transform: scaleX(1); }
+    .links a:hover,
+    .links a.is-active { color: var(--accent-soft); }
+    .links a:hover:after,
+    .links a.is-active:after { transform: scaleX(1); }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-width: 0; }
 
     .control-pill {
       display: inline-flex;
@@ -375,7 +399,13 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      min-width: 0;
       transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .control-pill span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .control-pill:hover {
       transform: translateY(-2px);
@@ -460,7 +490,7 @@
       grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
       gap: 28px;
-      padding: 74px 0 88px;
+      padding: 64px 0 88px;
     }
     h1 {
       font-size: clamp(3.1rem, 7.2vw, 6.2rem);
@@ -554,42 +584,59 @@
     }
     .badge-rig:active { cursor: grabbing; }
 
+    /* Articulated Hook/Clasp Assembly - rotates independently around its swivel pin and threads cleanly into the card slot */
     .lanyard-clasp {
       position: absolute;
-      top: -28px;
+      top: -32px;
       left: 50%;
       transform: translateX(-50%);
-      width: 34px;
-      height: 44px;
-      z-index: 6;
+      width: 36px;
+      height: 50px;
+      z-index: 12;
       pointer-events: none;
       display: flex;
       flex-direction: column;
       align-items: center;
+      transform-origin: 50% 8px;
+      will-change: transform;
     }
     .clasp-swivel {
-      width: 22px;
-      height: 12px;
-      background: linear-gradient(90deg, #6e7278, #e8eaed, #5d6166);
-      border-radius: 4px;
-      border: 1px solid #45484d;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+      width: 24px;
+      height: 13px;
+      background: linear-gradient(90deg, #5d6166, #eef0f3, #4c5056);
+      border-radius: 5px;
+      border: 1px solid #3f4247;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+      position: relative;
+    }
+    .clasp-swivel:after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2b2d31;
+      border: 1px solid #d4d7dc;
     }
     .clasp-hook {
-      width: 12px;
-      height: 22px;
-      border: 3px solid #cfd3d8;
+      width: 13px;
+      height: 24px;
+      border: 3.5px solid #d5d9df;
       border-top: none;
-      border-radius: 0 0 8px 8px;
+      border-radius: 0 0 9px 9px;
       margin-top: -2px;
-      box-shadow: inset 0 -2px 2px rgba(0, 0, 0, 0.35), 0 3px 6px rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 -2px 2px rgba(0, 0, 0, 0.4), 0 3px 7px rgba(0, 0, 0, 0.34);
     }
     .clasp-ring {
-      width: 18px;
-      height: 10px;
-      border: 2.5px solid #9aa0a8;
+      width: 16px;
+      height: 15px;
+      border: 3px solid #aeb4bd;
       border-radius: 999px;
       margin-top: -5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
     }
 
     .id-card {
@@ -597,10 +644,10 @@
       height: 438px;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.75s cubic-bezier(0.22, 0.8, 0.24, 1);
+      transform-origin: 50% 15px;
+      will-change: transform;
       outline: none;
     }
-    .id-card.is-flipped { transform: rotateY(180deg); }
     .id-card:focus-visible { filter: drop-shadow(0 0 0.4rem var(--accent)); }
 
     .id-face {
@@ -624,7 +671,7 @@
       border-radius: 999px;
       background: var(--bg);
       border: 1px solid var(--line);
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
       z-index: 10;
     }
 
@@ -998,7 +1045,7 @@
       color: #ffffff;
     }
 
-    /* Image Preview Modal / Lightbox + Zoom & Fullscreen */
+    /* 2. Image Preview Modal / Lightbox + Pinch-to-Zoom & Fullscreen */
     .img-modal {
       position: fixed;
       inset: 0;
@@ -1006,8 +1053,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: rgba(7, 7, 9, 0.84);
+      padding: 16px;
+      background: rgba(7, 7, 9, 0.88);
       backdrop-filter: blur(10px);
     }
     .img-modal.is-open {
@@ -1019,7 +1066,7 @@
       color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
       position: relative;
       display: flex;
@@ -1027,12 +1074,12 @@
     }
     .img-modal-dialog.is-fullscreen {
       width: 100vw;
-      height: 100vh;
+      height: 100dvh;
       max-width: 100vw;
-      max-height: 100vh;
+      max-height: 100dvh;
       border-radius: 0;
       border: none;
-      padding: 20px 24px;
+      padding: 16px 20px;
     }
     .img-modal-dialog.is-fullscreen .img-modal-stage {
       flex: 1;
@@ -1048,12 +1095,12 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
     .img-modal-title strong {
       display: block;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       letter-spacing: -0.03em;
     }
     .img-modal-title span {
@@ -1127,6 +1174,8 @@
       justify-content: center;
       cursor: zoom-in;
       touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .img-modal-stage.is-dragging {
       cursor: grabbing;
@@ -1140,7 +1189,9 @@
       display: block;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-user-drag: none;
       transform-origin: center center;
+      will-change: transform;
       transition: transform 0.16s ease-out;
     }
     .img-modal-stage.no-anim img {
@@ -1166,7 +1217,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .img-modal-btn {
       border: 1px solid var(--line);
@@ -1326,6 +1377,7 @@
 
     /* Stack Hero & Adjust Grid */
     @media (max-width: 880px) {
+      :root { --header-h: 68px; }
       .id-stage {
         min-height: 515px;
         margin-top: 8px;
@@ -1342,17 +1394,17 @@
       .links.open {
         display: flex;
         position: fixed;
-        top: 66px;
+        top: calc(var(--header-h) + 8px);
         left: 16px;
         right: 16px;
-        padding: 20px;
+        padding: 18px 20px;
         background: var(--paper);
         border: 1px solid var(--line);
         border-radius: 18px;
         box-shadow: var(--shadow);
         flex-direction: column;
         gap: 14px;
-        z-index: 35;
+        z-index: 42;
       }
       .menu { display: inline-grid; place-items: center; }
       .nav-actions > .pill-button { display: none; }
@@ -1360,7 +1412,7 @@
       .hero {
         grid-template-columns: 1fr;
         gap: 36px;
-        padding: 68px 0 64px;
+        padding: 48px 0 64px;
         min-height: 0;
       }
       .id-stage { min-height: 545px; }
@@ -1372,21 +1424,22 @@
 
     /* Phone Screens */
     @media (max-width: 640px) {
+      :root { --header-h: 60px; }
       .wrap { width: calc(100% - 28px); }
-      .nav { min-height: 60px; gap: 6px; }
+      .nav { gap: 6px; }
       .brand { font-size: 0.98rem; }
       .brand b { width: 26px; height: 26px; margin-right: 6px; font-size: 0.7rem; border-radius: 8px; }
       .nav-actions { gap: 5px; min-width: 0; }
       .control-pill { padding: 6px 8px; font-size: 0.62rem; gap: 4px; }
       #seasonLabel, #themeLabel, #seqLabel {
-        max-width: 72px;
+        max-width: 78px;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .menu { width: 34px; height: 34px; font-size: 0.9rem; }
-      .christmas-lights-bar { top: 60px; height: 44px; }
-      .web-corner-left, .web-corner-right { top: 60px; width: 105px; height: 105px; }
-      .spider-drop { top: 60px; height: 84px; }
+      .christmas-lights-bar { height: 44px; }
+      .web-corner-left, .web-corner-right { width: 105px; height: 105px; }
+      .spider-drop { height: 84px; }
 
       .hero { padding: 34px 0 48px; gap: 28px; }
       .hero h1 { font-size: clamp(2.85rem, 13vw, 4.3rem); margin: 16px 0; }
@@ -1419,6 +1472,10 @@
       .project h3 { font-size: 1.12rem; }
       .project p { font-size: 0.82rem; margin: 8px 0 14px; }
 
+      .img-modal { padding: 10px; }
+      .img-modal-dialog { padding: 14px; border-radius: 18px; }
+      .img-tool-btn { min-height: 32px; padding: 0 9px; font-size: 0.7rem; }
+
       .skill-groups { grid-template-columns: 1fr; gap: 20px; }
       .about-copy { font-size: 1.04rem; line-height: 1.7; }
       .timeline-item { grid-template-columns: 80px 1fr; gap: 12px; padding: 14px 0; }
@@ -1439,8 +1496,8 @@
       .brand { font-size: 0.9rem; }
       .brand b { width: 24px; height: 24px; margin-right: 5px; font-size: 0.66rem; }
       .control-pill { padding: 5px 7px; font-size: 0.58rem; }
-      #seasonLabel { max-width: 56px; }
-      #themeLabel { max-width: 62px; }
+      #seasonLabel { max-width: 64px; }
+      #themeLabel { max-width: 68px; }
       .menu { width: 32px; height: 32px; font-size: 0.85rem; }
       .actions .button { width: 100%; }
       .id-card { width: min(272px, 86vw); height: 376px; }
@@ -1512,7 +1569,7 @@
     </svg>
   </div>
 
-  <header class="header">
+  <header class="header" id="siteHeader">
     <div class="wrap nav">
       <a class="brand" href="#home"><b>JL</b>Portfolio</a>
       <nav class="links" id="navLinks" aria-label="Main navigation">
@@ -1554,7 +1611,7 @@
         </div>
       </div>
 
-      <!-- Interactive 3D Hanging ID Badge + Lanyard Lace -->
+      <!-- Interactive 3D Hanging ID Badge + Articulated Hook + Lanyard Lace -->
       <div class="id-stage" id="idStage">
         <div class="orbit"></div>
 
@@ -1581,7 +1638,7 @@
         </svg>
 
         <div class="badge-rig" id="badgeRig">
-          <div class="lanyard-clasp" aria-hidden="true">
+          <div class="lanyard-clasp" id="lanyardClasp" aria-hidden="true">
             <div class="clasp-swivel"></div>
             <div class="clasp-hook"></div>
             <div class="clasp-ring"></div>
@@ -1631,7 +1688,7 @@
     <section class="section" id="work"><div class="wrap">
       <div class="section-head reveal">
         <div><div class="eyebrow mono">01 / Selected work</div><h2>Things I've<br>been building.</h2></div>
-        <p>Swipe left or right through screenshots or click any image to inspect full-screen with zoom.</p>
+        <p>Swipe left or right through screenshots or click any image to inspect full-screen with pinch-to-zoom.</p>
       </div>
       <div class="projects" id="projectsGrid">
         <article class="project reveal" data-project="repeat">
@@ -1763,7 +1820,7 @@
           <button type="button" class="img-modal-close" id="modalCloseBtn" aria-label="Close image preview">✕</button>
         </div>
       </div>
-      <div class="img-modal-stage" id="modalStage" title="Swipe left/right to browse, scroll to zoom, drag when zoomed in, or double-click to toggle zoom"></div>
+      <div class="img-modal-stage" id="modalStage" title="Pinch or scroll to zoom, drag when zoomed in, double-tap/click to toggle zoom"></div>
       <div class="img-modal-nav">
         <button type="button" class="img-modal-btn" id="modalPrevBtn">← Prev</button>
         <span class="img-modal-counter" id="modalCounter">1 / 1</span>
@@ -2554,10 +2611,11 @@
     requestAnimationFrame(renderSeasonCanvas);
 
     // =========================================================================
-    // 3. REALISTIC 3D LANYARD + SPRING PENDULUM PHYSICS ENGINE
+    // 3. REALISTIC 3D LANYARD + ARTICULATED HOOK + SPRING PENDULUM PHYSICS
     // =========================================================================
     const idStage = document.getElementById('idStage');
     const badgeRig = document.getElementById('badgeRig');
+    const lanyardClasp = document.getElementById('lanyardClasp');
     const idCard = document.getElementById('idCard');
     const glareFront = document.getElementById('glareFront');
     const glareBack = document.getElementById('glareBack');
@@ -2571,6 +2629,8 @@
     let posX = 0, posY = 0;
     let velX = 0, velY = 0;
     let rotZ = 0, velRotZ = 0;
+    let claspRotZ = 0, claspVelRotZ = 0;
+    let claspTwistY = 0, claspVelTwistY = 0;
     let tiltX = 0, tiltY = 0;
     let targetTiltX = 0, targetTiltY = 0;
 
@@ -2578,13 +2638,28 @@
     let dragStartX = 0, dragStartY = 0;
     let initialPosX = 0, initialPosY = 0;
     let totalDragDist = 0;
-    let isFlipped = false;
 
-    function flipCard() {
+    // Continuous spring-driven flip angle & rotational velocity so flipping feels weighty and physical
+    let isFlipped = false;
+    let flipAngle = 0;
+    let flipVel = 0;
+    let flipTarget = 0;
+    let flipDir = 1;
+
+    function flipCard(pointerOffsetX = 0) {
       isFlipped = !isFlipped;
-      idCard.classList.toggle('is-flipped', isFlipped);
+      // Flip naturally in the direction clicked/tapped
+      flipDir = pointerOffsetX < -10 ? -1 : 1;
+      flipTarget += 180 * flipDir;
       idCard.setAttribute('aria-pressed', String(isFlipped));
-      velRotZ += isFlipped ? 4 : -4;
+
+      // Angular impulse kicks the card & swivel clasp realistically
+      flipVel += 12 * flipDir;
+      velRotZ += 5.2 * flipDir;
+      claspVelRotZ -= 4.5 * flipDir;
+      claspVelTwistY += 16 * flipDir;
+      velY -= 1.8;
+
       if (getActiveSeasonId() === 'birthday') {
         const r = idCard.getBoundingClientRect();
         spawnBirthdayBurst(r.left + r.width / 2, r.top + r.height / 2, 42);
@@ -2649,24 +2724,26 @@
       targetTiltX = Math.max(-18, Math.min(18, -posY * 0.12));
     });
 
-    window.addEventListener('pointerup', () => {
+    window.addEventListener('pointerup', (e) => {
       if (!isDragging) return;
       isDragging = false;
       targetTiltX = 0;
       targetTiltY = 0;
       if (totalDragDist < 7) {
-        flipCard();
+        const rect = badgeRig.getBoundingClientRect();
+        const clickOffsetX = e.clientX - (rect.left + rect.width / 2);
+        flipCard(clickOffsetX);
       }
     });
 
     idCard.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        flipCard();
+        flipCard(20);
       }
     });
 
-    function updateLanyardPaths(claspX, claspY) {
+    function updateLanyardPaths(swivelX, swivelY) {
       const stageWidth = idStage.clientWidth || 440;
       const spread = Math.min(58, stageWidth * 0.16);
       const anchorLeftX = stageWidth * 0.5 - spread;
@@ -2678,16 +2755,16 @@
 
       const leftCtrl1X = anchorLeftX - 10 + posX * 0.15;
       const leftCtrl1Y = anchorY + 75 + sag;
-      const leftCtrl2X = claspX - 18;
-      const leftCtrl2Y = claspY - 45;
+      const leftCtrl2X = swivelX - 18;
+      const leftCtrl2Y = swivelY - 45;
 
       const rightCtrl1X = anchorRightX + 10 + posX * 0.15;
       const rightCtrl1Y = anchorY + 75 + sag;
-      const rightCtrl2X = claspX + 18;
-      const rightCtrl2Y = claspY - 45;
+      const rightCtrl2X = swivelX + 18;
+      const rightCtrl2Y = swivelY - 45;
 
-      const dLeft = `M ${anchorLeftX} ${anchorY} C ${leftCtrl1X} ${leftCtrl1Y}, ${leftCtrl2X} ${leftCtrl2Y}, ${claspX} ${claspY}`;
-      const dRight = `M ${anchorRightX} ${anchorY} C ${rightCtrl1X} ${rightCtrl1Y}, ${rightCtrl2X} ${rightCtrl2Y}, ${claspX} ${claspY}`;
+      const dLeft = `M ${anchorLeftX} ${anchorY} C ${leftCtrl1X} ${leftCtrl1Y}, ${leftCtrl2X} ${leftCtrl2Y}, ${swivelX} ${swivelY}`;
+      const dRight = `M ${anchorRightX} ${anchorY} C ${rightCtrl1X} ${rightCtrl1Y}, ${rightCtrl2X} ${rightCtrl2Y}, ${swivelX} ${swivelY}`;
 
       strapLeft.setAttribute('d', dLeft);
       strapLeftShadow.setAttribute('d', dLeft);
@@ -2718,31 +2795,80 @@
         posY += velY;
       }
 
+      // Badge pendulum swing around top slot
       const targetRotZ = Math.max(-28, Math.min(28, -posX * 0.13 - velX * 0.35));
-      velRotZ = (velRotZ + (targetRotZ - rotZ) * 0.14) * 0.8;
+      velRotZ = (velRotZ + (targetRotZ - rotZ) * 0.14) * 0.82;
       rotZ += velRotZ;
+
+      // Damped spring physics for 3D card flip (overshoots subtly and settles smoothly)
+      const flipForce = (flipTarget - flipAngle) * 0.11;
+      flipVel = (flipVel + flipForce) * 0.78;
+      flipAngle += flipVel;
+
+      // Normalize angle cleanly when settled so values stay compact
+      if (Math.abs(flipTarget - flipAngle) < 0.05 && Math.abs(flipVel) < 0.05) {
+        flipAngle = ((flipTarget % 360) + 360) % 360;
+        flipTarget = flipAngle;
+        flipVel = 0;
+      }
+
+      // Dynamic pitch kick during flip motion (card lifts slightly as it turns)
+      const flipProgressRad = ((flipAngle % 180) / 180) * Math.PI;
+      const flipLiftPitch = Math.sin(flipProgressRad) * 9;
+
+      // Articulated hook/clasp counter-rotates and twists partially with the card's swivel bearing
+      const targetClaspRotZ = Math.max(-18, Math.min(18, -posX * 0.08 + rotZ * 0.35));
+      claspVelRotZ = (claspVelRotZ + (targetClaspRotZ - claspRotZ) * 0.18) * 0.78;
+      claspRotZ += claspVelRotZ;
+
+      const targetClaspTwistY = Math.sin((flipAngle * Math.PI) / 180) * 26;
+      claspVelTwistY = (claspVelTwistY + (targetClaspTwistY - claspTwistY) * 0.16) * 0.76;
+      claspTwistY += claspVelTwistY;
 
       tiltX += (targetTiltX - tiltX) * 0.15;
       tiltY += (targetTiltY - tiltY) * 0.15;
 
-      badgeRig.style.transformOrigin = '50% -18px';
-      badgeRig.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
+      // Position rig at the swivel pin
+      badgeRig.style.transformOrigin = '50% -24px';
+      badgeRig.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0)`;
+
+      // Hook stays anchored to the lanyard swivel while articulating smoothly
+      if (lanyardClasp) {
+        lanyardClasp.style.transform = `translateX(-50%) rotateZ(${claspRotZ.toFixed(2)}deg) rotateY(${claspTwistY.toFixed(2)}deg)`;
+      }
+
+      // Card hangs from the hook ring and rotates in 3D without detaching from the clasp
+      idCard.style.transform = `rotateZ(${rotZ.toFixed(2)}deg) rotateX(${(tiltX + flipLiftPitch).toFixed(2)}deg) rotateY(${(tiltY + flipAngle).toFixed(2)}deg)`;
+
+      // Update dynamic specular glare during flip
+      const normalizedSpin = ((flipAngle % 360) + 360) % 360;
+      if (Math.abs(flipVel) > 0.2) {
+        const spinGlare = 50 + Math.sin((normalizedSpin * Math.PI) / 180) * 42;
+        glareFront.style.setProperty('--mx', spinGlare.toFixed(1) + '%');
+        glareBack.style.setProperty('--mx', (100 - spinGlare).toFixed(1) + '%');
+      }
 
       const stageWidth = idStage.clientWidth || 440;
       const rigTopOffset = cw < 640 ? 96 : (cw <= 880 ? 105 : 162);
-      const claspX = stageWidth * 0.5 + posX;
-      const claspY = rigTopOffset + posY;
-      updateLanyardPaths(claspX, claspY);
+      const swivelX = stageWidth * 0.5 + posX;
+      const swivelY = rigTopOffset + posY - 6;
+      updateLanyardPaths(swivelX, swivelY);
 
       requestAnimationFrame(animateBadge);
     }
     requestAnimationFrame(animateBadge);
 
     // =========================================================================
-    // 4. NAVIGATION, SCROLL PROGRESS, REVEAL & FOOTER
+    // 4. RESPONSIVE STICKY/FIXED HEADER SCROLL STATE, NAVIGATION & FOOTER
     // =========================================================================
+    const siteHeader = document.getElementById('siteHeader');
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
+    const navAnchors = Array.from(navLinks.querySelectorAll('a[href^="#"]'));
+    const trackedSections = navAnchors
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
     menuToggle.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(open));
@@ -2754,6 +2880,14 @@
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.textContent = '☰';
     }));
+
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      }
+    });
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
@@ -2773,16 +2907,33 @@
     const backTop = document.getElementById('backTop');
     const scrollProgressBar = document.getElementById('scrollProgressBar');
 
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
+    function handleScrollUI() {
+      const scrollTop = window.scrollY || window.pageYOffset;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
       if (scrollProgressBar) scrollProgressBar.style.width = pct.toFixed(2) + '%';
-      backTop.classList.toggle('show', scrollTop > 500);
-    }, { passive: true });
+      if (siteHeader) siteHeader.classList.toggle('is-scrolled', scrollTop > 16);
+      if (backTop) backTop.classList.toggle('show', scrollTop > 500);
+
+      // Highlight active navigation section while scrolling
+      const probeY = scrollTop + (siteHeader ? siteHeader.offsetHeight + 80 : 140);
+      let currentSectionId = '';
+      for (const sec of trackedSections) {
+        if (probeY >= sec.offsetTop) {
+          currentSectionId = sec.id;
+        }
+      }
+      navAnchors.forEach(a => {
+        a.classList.toggle('is-active', a.getAttribute('href') === '#' + currentSectionId);
+      });
+    }
+
+    window.addEventListener('scroll', handleScrollUI, { passive: true });
+    handleScrollUI();
 
     // =========================================================================
-    // 5. PROJECT RIGHT-TO-LEFT SLIDESHOW + SWIPE & ZOOM/FULLSCREEN LIGHTBOX
+    // 5. PROJECT RIGHT-TO-LEFT SLIDESHOW + SWIPE & MOBILE PINCH-TO-ZOOM LIGHTBOX
     // =========================================================================
     const projectShowcases = {
       repeat: {
@@ -3022,9 +3173,21 @@
     let panStartY = 0;
     let modalImgEl = null;
 
-    const MIN_ZOOM = 0.5;
-    const MAX_ZOOM = 4;
-    const ZOOM_STEP = 0.25;
+    // Multi-touch Pinch-to-Zoom state for mobile devices
+    const activePointers = new Map();
+    let isPinching = false;
+    let initialPinchDist = 0;
+    let initialPinchScale = 1;
+    let lastPinchMidX = 0;
+    let lastPinchMidY = 0;
+    let lastTapTime = 0;
+    let modalSwipeStartX = 0;
+    let modalSwipeStartY = 0;
+    let hadMultiTouch = false;
+
+    const MIN_ZOOM = 1;
+    const MAX_ZOOM = 4.5;
+    const ZOOM_STEP = 0.35;
 
     function clampPan() {
       const stageRect = modalStage.getBoundingClientRect();
@@ -3035,7 +3198,8 @@
     }
 
     function applyTransform({ animate = true } = {}) {
-      if (zoomScale <= 1) {
+      if (zoomScale <= 1.005) {
+        zoomScale = 1;
         panX = 0;
         panY = 0;
       } else {
@@ -3044,7 +3208,7 @@
       modalStage.classList.toggle('no-anim', !animate);
       modalStage.style.cursor = isPanning ? 'grabbing' : (zoomScale > 1 ? 'grab' : 'zoom-in');
       if (modalImgEl) {
-        modalImgEl.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoomScale.toFixed(2)})`;
+        modalImgEl.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoomScale.toFixed(3)})`;
       }
       if (zoomReadout) {
         zoomReadout.textContent = `${Math.round(zoomScale * 100)}%`;
@@ -3052,7 +3216,7 @@
     }
 
     function setZoom(nextScale, animate = true) {
-      zoomScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(nextScale.toFixed(2))));
+      zoomScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(nextScale.toFixed(3))));
       applyTransform({ animate });
     }
 
@@ -3124,6 +3288,9 @@
 
       modalStage.appendChild(modalImgEl);
       modalStage.appendChild(fallback);
+      activePointers.clear();
+      isPinching = false;
+      isPanning = false;
       resetZoom(false);
 
       if (showcaseControllers[activeModalKey]) {
@@ -3149,6 +3316,7 @@
       imgPreviewModal.classList.remove('is-open');
       document.body.style.overflow = '';
       activeModalKey = null;
+      activePointers.clear();
       resetZoom(false);
     }
 
@@ -3163,47 +3331,135 @@
       setZoom(zoomScale + delta, true);
     }, { passive: false });
 
-    modalStage.addEventListener('dblclick', () => {
-      if (zoomScale > 1.05) {
-        resetZoom(true);
-      } else {
-        setZoom(2, true);
-      }
-    });
-
-    let modalSwipeStartX = 0;
-    let modalSwipeStartY = 0;
+    function getTwoPointerMetrics() {
+      const pts = Array.from(activePointers.values());
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.hypot(dx, dy),
+        midX: (pts[0].x + pts[1].x) / 2,
+        midY: (pts[0].y + pts[1].y) / 2
+      };
+    }
 
     modalStage.addEventListener('pointerdown', (e) => {
-      modalSwipeStartX = e.clientX;
-      modalSwipeStartY = e.clientY;
-      if (zoomScale <= 1) return;
-      isPanning = true;
-      panStartX = e.clientX - panX;
-      panStartY = e.clientY - panY;
-      modalStage.classList.add('is-dragging');
       modalStage.setPointerCapture(e.pointerId);
-      applyTransform({ animate: false });
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2) {
+        // Begin 2-finger pinch-to-zoom
+        isPinching = true;
+        isPanning = false;
+        hadMultiTouch = true;
+        const { dist, midX, midY } = getTwoPointerMetrics();
+        initialPinchDist = Math.max(10, dist);
+        initialPinchScale = zoomScale;
+        lastPinchMidX = midX;
+        lastPinchMidY = midY;
+        modalStage.classList.remove('is-dragging');
+        applyTransform({ animate: false });
+        return;
+      }
+
+      if (activePointers.size === 1) {
+        hadMultiTouch = false;
+        modalSwipeStartX = e.clientX;
+        modalSwipeStartY = e.clientY;
+
+        if (zoomScale > 1) {
+          isPanning = true;
+          panStartX = e.clientX - panX;
+          panStartY = e.clientY - panY;
+          modalStage.classList.add('is-dragging');
+          applyTransform({ animate: false });
+        }
+      }
     });
 
     modalStage.addEventListener('pointermove', (e) => {
-      if (!isPanning) return;
-      panX = e.clientX - panStartX;
-      panY = e.clientY - panStartY;
-      applyTransform({ animate: false });
-    });
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-    const stopPanning = (e) => {
-      if (isPanning) {
-        isPanning = false;
-        modalStage.classList.remove('is-dragging');
-        applyTransform({ animate: true });
+      if (isPinching && activePointers.size >= 2) {
+        const { dist, midX, midY } = getTwoPointerMetrics();
+        const ratio = dist / initialPinchDist;
+        const nextScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, initialPinchScale * ratio));
+
+        // Zoom focal-point compensation + smooth two-finger pan
+        const stageRect = modalStage.getBoundingClientRect();
+        const stageCenterX = stageRect.left + stageRect.width / 2;
+        const stageCenterY = stageRect.top + stageRect.height / 2;
+        const scaleFactor = nextScale / zoomScale;
+
+        panX = (panX - (midX - stageCenterX)) * scaleFactor + (midX - stageCenterX) + (midX - lastPinchMidX);
+        panY = (panY - (midY - stageCenterY)) * scaleFactor + (midY - stageCenterY) + (midY - lastPinchMidY);
+
+        zoomScale = nextScale;
+        lastPinchMidX = midX;
+        lastPinchMidY = midY;
+        applyTransform({ animate: false });
         return;
       }
-      if (zoomScale <= 1 && e && typeof e.clientX === 'number') {
+
+      if (isPanning && activePointers.size === 1) {
+        panX = e.clientX - panStartX;
+        panY = e.clientY - panStartY;
+        applyTransform({ animate: false });
+      }
+    });
+
+    const handlePointerEnd = (e) => {
+      const wasPinching = isPinching;
+      activePointers.delete(e.pointerId);
+
+      if (activePointers.size < 2) {
+        isPinching = false;
+      }
+
+      // Transition seamlessly from 2-finger pinch to 1-finger pan if user lifts one finger while zoomed in
+      if (activePointers.size === 1 && zoomScale > 1) {
+        const remaining = Array.from(activePointers.values())[0];
+        isPanning = true;
+        panStartX = remaining.x - panX;
+        panStartY = remaining.y - panY;
+        modalStage.classList.add('is-dragging');
+        return;
+      }
+
+      if (activePointers.size === 0) {
+        if (isPanning) {
+          isPanning = false;
+          modalStage.classList.remove('is-dragging');
+          applyTransform({ animate: true });
+          return;
+        }
+
+        if (wasPinching || hadMultiTouch) {
+          applyTransform({ animate: true });
+          return;
+        }
+
         const dx = e.clientX - modalSwipeStartX;
         const dy = e.clientY - modalSwipeStartY;
-        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        const moved = Math.hypot(dx, dy);
+
+        // Double-tap / double-click toggle zoom (100% <-> 225%)
+        if (moved < 10 && e.type === 'pointerup') {
+          const now = Date.now();
+          if (now - lastTapTime < 280) {
+            lastTapTime = 0;
+            if (zoomScale > 1.05) {
+              resetZoom(true);
+            } else {
+              setZoom(2.25, true);
+            }
+            return;
+          }
+          lastTapTime = now;
+        }
+
+        // Single-finger horizontal swipe to change slide when at 100% zoom
+        if (zoomScale <= 1 && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
           if (dx < 0) {
             modalNextBtn.click();
           } else {
@@ -3212,8 +3468,9 @@
         }
       }
     };
-    modalStage.addEventListener('pointerup', stopPanning);
-    modalStage.addEventListener('pointercancel', stopPanning);
+
+    modalStage.addEventListener('pointerup', handlePointerEnd);
+    modalStage.addEventListener('pointercancel', handlePointerEnd);
 
     modalCloseBtn.addEventListener('click', closeProjectPreview);
     imgPreviewModal.addEventListener('click', (e) => {
