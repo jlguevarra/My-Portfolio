@@ -574,32 +574,32 @@
     }
 
     .badge-rig {
-      position: relative;
-      margin-top: 115px;
-      z-index: 5;
-      transform-style: preserve-3d;
-      will-change: transform;
-      cursor: grab;
-      touch-action: none;
-    }
+  position: relative;
+  margin-top: 115px;
+  z-index: 6; /* above .lanyard-canvas (z-index: 4) */
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: grab;
+  touch-action: none;
+}
     .badge-rig:active { cursor: grabbing; }
 
     /* Articulated Hook/Clasp Assembly - rotates independently around its swivel pin and threads cleanly into the card slot */
-    .lanyard-clasp {
-      position: absolute;
-      top: -32px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 36px;
-      height: 50px;
-      z-index: 12;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform-origin: 50% 8px;
-      will-change: transform;
-    }
+   .lanyard-clasp {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(24px); /* <-- ADD translateZ so hover tilt never buries the hook */
+  width: 36px;
+  height: 50px;
+  z-index: 20; /* <-- REPLACE 12 with 20 so it always stays in front */
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 8px;
+  will-change: transform;
+}
     .clasp-swivel {
       width: 24px;
       height: 13px;
@@ -649,6 +649,11 @@
       outline: none;
     }
     .id-card:focus-visible { filter: drop-shadow(0 0 0.4rem var(--accent)); }
+
+    .id-card:hover .lanyard-clasp,
+.badge-rig:hover .lanyard-clasp {
+  z-index: 25;
+}
 
     .id-face {
       position: absolute;
@@ -2834,8 +2839,8 @@
 
       // Hook stays anchored to the lanyard swivel while articulating smoothly
       if (lanyardClasp) {
-        lanyardClasp.style.transform = `translateX(-50%) rotateZ(${claspRotZ.toFixed(2)}deg) rotateY(${claspTwistY.toFixed(2)}deg)`;
-      }
+  lanyardClasp.style.transform = `translateX(-50%) translateZ(24px) rotateZ(${claspRotZ.toFixed(2)}deg) rotateY(${claspTwistY.toFixed(2)}deg)`;
+}
 
       // Card hangs from the hook ring and rotates in 3D without detaching from the clasp
       idCard.style.transform = `rotateZ(${rotZ.toFixed(2)}deg) rotateX(${(tiltX + flipLiftPitch).toFixed(2)}deg) rotateY(${(tiltY + flipAngle).toFixed(2)}deg)`;
