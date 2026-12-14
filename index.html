@@ -574,32 +574,32 @@
     }
 
     .badge-rig {
-  position: relative;
-  margin-top: 115px;
-  z-index: 6; /* above .lanyard-canvas (z-index: 4) */
-  transform-style: preserve-3d;
-  will-change: transform;
-  cursor: grab;
-  touch-action: none;
-}
+      position: relative;
+      margin-top: 115px;
+      z-index: 6;
+      transform-style: preserve-3d;
+      will-change: transform;
+      cursor: grab;
+      touch-action: none;
+    }
     .badge-rig:active { cursor: grabbing; }
 
-    /* Articulated Hook/Clasp Assembly - rotates independently around its swivel pin and threads cleanly into the card slot */
-   .lanyard-clasp {
-  position: absolute;
-  top: -32px;
-  left: 50%;
-  transform: translateX(-50%) translateZ(24px); /* <-- ADD translateZ so hover tilt never buries the hook */
-  width: 36px;
-  height: 50px;
-  z-index: 20; /* <-- REPLACE 12 with 20 so it always stays in front */
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform-origin: 50% 8px;
-  will-change: transform;
-}
+    /* Articulated Hook/Clasp Assembly */
+    .lanyard-clasp {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(24px);
+      width: 36px;
+      height: 50px;
+      z-index: 20;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: 50% 8px;
+      will-change: transform;
+    }
     .clasp-swivel {
       width: 24px;
       height: 13px;
@@ -651,9 +651,9 @@
     .id-card:focus-visible { filter: drop-shadow(0 0 0.4rem var(--accent)); }
 
     .id-card:hover .lanyard-clasp,
-.badge-rig:hover .lanyard-clasp {
-  z-index: 25;
-}
+    .badge-rig:hover .lanyard-clasp {
+      z-index: 25;
+    }
 
     .id-face {
       position: absolute;
@@ -678,6 +678,7 @@
       border: 1px solid var(--line);
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
       z-index: 10;
+      pointer-events: none;
     }
 
     .id-glare {
@@ -697,11 +698,26 @@
     .id-back {
       background: linear-gradient(160deg, #17171b 0%, #0d0d10 100%);
       color: #f8f6f7;
-      transform: rotateY(180deg);
+      transform: rotateY(180deg) translateZ(3px);
       padding: 30px 24px 22px;
       display: flex;
       flex-direction: column;
       border-color: rgba(230, 34, 47, 0.45);
+      pointer-events: auto;
+      z-index: 3;
+    }
+
+    .id-card.is-flipped .id-front,
+    .id-card.is-flipped .id-front *,
+    .id-card.is-flipped .id-front:before,
+    .id-card.is-flipped .id-front .id-glare {
+      pointer-events: none !important;
+    }
+    .id-card.is-flipped .id-back .back-links,
+    .id-card.is-flipped .id-back .back-links a {
+      pointer-events: auto;
+      cursor: pointer;
+      -webkit-tap-highlight-color: rgba(255, 82, 94, 0.25);
     }
 
     .id-top {
@@ -805,6 +821,8 @@
       color: #f4f1f2;
     }
     .back-links {
+      position: relative;
+      z-index: 20;
       margin-top: auto;
       padding-top: 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -813,6 +831,13 @@
       gap: 10px;
       font-size: 0.68rem;
       color: var(--accent-soft);
+    }
+
+    .back-links a {
+      position: relative;
+      z-index: 25;
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     .id-hint {
@@ -2652,12 +2677,11 @@
 
     function flipCard(pointerOffsetX = 0) {
       isFlipped = !isFlipped;
-      // Flip naturally in the direction clicked/tapped
+      idCard.classList.toggle('is-flipped', isFlipped);
       flipDir = pointerOffsetX < -10 ? -1 : 1;
       flipTarget += 180 * flipDir;
       idCard.setAttribute('aria-pressed', String(isFlipped));
 
-      // Angular impulse kicks the card & swivel clasp realistically
       flipVel += 12 * flipDir;
       velRotZ += 5.2 * flipDir;
       claspVelRotZ -= 4.5 * flipDir;
@@ -2670,8 +2694,74 @@
       }
     }
 
+    let blockNextFlip = false;
+
+    function scrollToSectionHash(href) {
+      if (!href || !href.startsWith('#')) return false;
+      const id = href.slice(1);
+      const targetEl = document.getElementById(id) || document.querySelector(href);
+      if (!targetEl) return false;
+
+      const headerEl = document.getElementById('siteHeader');
+      const headerOffset = headerEl ? headerEl.offsetHeight : 76;
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset - 10;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      history.replaceState(null, '', href);
+      return true;
+    }
+
+    function hitTestBackLink(clientX, clientY) {
+      if (!isFlipped) return null;
+      const links = document.querySelectorAll('.back-links a');
+      for (const link of links) {
+        const r = link.getBoundingClientRect();
+        if (
+          clientX >= r.left - 8 &&
+          clientX <= r.right + 8 &&
+          clientY >= r.top - 8 &&
+          clientY <= r.bottom + 8
+        ) {
+          return link;
+        }
+      }
+      return null;
+    }
+
+    document.querySelectorAll('.back-links a').forEach((link) => {
+      link.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        isDragging = false;
+        totalDragDist = 0;
+        blockNextFlip = true;
+        scrollToSectionHash(link.getAttribute('href'));
+      }, { passive: false });
+
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        isDragging = false;
+        blockNextFlip = true;
+        scrollToSectionHash(link.getAttribute('href'));
+      });
+    });
+
     badgeRig.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('a')) return;
+      const hitLink = e.target.closest('.back-links a') || hitTestBackLink(e.clientX, e.clientY);
+      if (hitLink || e.target.closest('a')) {
+        e.preventDefault();
+        e.stopPropagation();
+        blockNextFlip = true;
+        isDragging = false;
+        totalDragDist = 0;
+        if (hitLink) {
+          scrollToSectionHash(hitLink.getAttribute('href'));
+        }
+        return;
+      }
+      blockNextFlip = false;
       isDragging = true;
       totalDragDist = 0;
       dragStartX = e.clientX;
@@ -2729,6 +2819,16 @@
     });
 
     window.addEventListener('pointerup', (e) => {
+      const hitLink = (e.target && e.target.closest && e.target.closest('.back-links a')) || hitTestBackLink(e.clientX, e.clientY);
+      if (blockNextFlip || hitLink) {
+        if (hitLink && !blockNextFlip) {
+          scrollToSectionHash(hitLink.getAttribute('href'));
+        }
+        blockNextFlip = false;
+        totalDragDist = 0;
+        isDragging = false;
+        return;
+      }
       if (!isDragging) return;
       isDragging = false;
       targetTiltX = 0;
@@ -2838,8 +2938,8 @@
 
       // Hook stays anchored to the lanyard swivel while articulating smoothly
       if (lanyardClasp) {
-  lanyardClasp.style.transform = `translateX(-50%) translateZ(24px) rotateZ(${claspRotZ.toFixed(2)}deg) rotateY(${claspTwistY.toFixed(2)}deg)`;
-}
+        lanyardClasp.style.transform = `translateX(-50%) translateZ(24px) rotateZ(${claspRotZ.toFixed(2)}deg) rotateY(${claspTwistY.toFixed(2)}deg)`;
+      }
 
       // Card hangs from the hook ring and rotates in 3D without detaching from the clasp
       idCard.style.transform = `rotateZ(${rotZ.toFixed(2)}deg) rotateX(${(tiltX + flipLiftPitch).toFixed(2)}deg) rotateY(${(tiltY + flipAngle).toFixed(2)}deg)`;
